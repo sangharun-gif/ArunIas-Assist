@@ -1,0 +1,8 @@
+task: unique test prompt xyz 123
+model: freellmpool
+
+Here’s a **unique test prompt** you can use right away:
+
+> **“Create a brief scenario where a robot named XYZ discovers the hidden number 123 in a library. Describe the setting, the discovery, and how the number changes the robot’s purpose.”**
+
+Feel free to tweak any detail—this prompt tests creativity, factual grounding (the number 123), and narrative structure. Let me know if you’d like variations or a different focus!

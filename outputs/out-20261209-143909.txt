@@ -1,0 +1,14 @@
+task: unique prompt number 2 about music please
+model: freellmpool
+
+**Unique Prompt #2: The Echo Archivist**
+
+In a city where sound never truly dies but accumulates in physical layers beneath the streets, you are an Echo Archivist—a person who can descend into the subterranean strata of noise and extract specific moments from the past. Today, you’ve been hired to recover a single song that hasn’t been heard in 200 years: the last piece of music played before the Great Silence. But as you dig deeper, you realize the song isn’t just lost—it’s hiding, and it remembers you.
+
+**Constraints / Details to Include:**
+- Sound must have a physical texture (e.g., a cello note feels like wet velvet, a snare hit feels like rusted chain-link).
+- Weave together at least three genres of music that rarely mix (e.g., Gregorian chant, glitch-hop, and mariachi).
+- Your protagonist cannot speak; they communicate only by humming, whistling, or playing an instrument.
+- The deeper you go, the older the music becomes—until you reach a layer where the sounds predate human language.
+
+**Format:** Short story, screenplay, poem, or music composition brief.

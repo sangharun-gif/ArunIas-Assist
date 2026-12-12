@@ -1,0 +1,35 @@
+task: Epic intense cinematic instrumental film score, traditional Papuan ethnic fusion from Eastern Indonesia. FULLY ACOUSTIC — only real acoustic instruments, recorded live, no synthesizers, no electronic sounds, no drum machines, no samples, no digital effects on the instruments.
+Tempo exactly 90 BPM, D minor pentatonic. Dark primal jungle atmosphere, ancient sacred ritual, massive unstoppable tension.
+FULL ACOUSTIC INSTRUMENTS ONLY:
+- Massive ensemble of real deep tifa log drums
+- Real bamboo suling flute with a bold, haunting, heroic melodic motif
+- Real wooden slit drums, rattan shakers, seed rattles
+- Real tribal hand percussion, wooden clappers, body percussion
+- Real acoustic double bass and cello playing a low drone and tense pizzicato ostinato
+- Real low acoustic brass swells, subtle, only as support
+- Real stick, wood, skin, and bamboo sounds — raw organic textures
+STRUCTURE — FOLLOW EXACTLY:
+0-5 seconds: STRIKING POWERFUL INTRO. Music starts immediately on the first beat with a massive full-ensemble tifa drum hit — loud, hard, and explosive, no fade-in, no quiet opening. Full tribal drums strike together at 90 BPM, suling flute enters boldly over it.
+5-10 seconds: GRADUAL DROP-DOWN. Right after the intro hit, the intensity slowly decreases over seconds 5 to 10 — drums thin out one by one, volume pulls back, energy lowers, leaving sparse slit drum, shakers, and a distant lonely suling flute over low acoustic drone. Quiet, mysterious, dangerous calm.
+10 seconds to the END: CONTINUOUS BUILD WITHOUT CLIMAX. From second 10 onward, the music builds continuously and relentlessly until the very ending — layers keep adding, tifa drums grow denser and louder, suling motif repeats with rising urgency, acoustic strings ostinato accelerates, tension keeps rising without ever reaching or releasing a climax. NO explosion peak, NO resolution, NO release. The build is still rising when the track ends — ending unresolved, fading out or cutting off abruptly while tension is at its highest, leaving the listener in suspense.
+Mood arc: explosive strike -> gradual descent into mysterious calm -> endless rising tension -> unresolved ending
+Production style:
+Epic cinematic trailer dynamics with 100% authentic acoustic Papuan instrumentation, raw live recording feel, massive natural low-end from real tifa drums, wide stereo ensemble, natural room reverb, extreme dynamics from the opening strike to the quiet drop to the endless build.
+Purely acoustic and instrumental. No synthesizers, no electronic sounds, no drum machines, no samples, no vocals, no singing, no chanting, no choir, no lyrics, no speech, no pop beat, no EDM, no rock guitars.
+model: freellmpool
+
+### Epic Papuan Acoustic Film Score
+
+Instrumental cinematic score at **exactly 90 BPM**, in **D minor pentatonic**. Dark, primal jungle atmosphere; ancient sacred ritual; massive, relentless tension. **Fully acoustic, performed live** with real instruments only—no synthesizers, electronic sounds, drum machines, samples, or digital effects.
+
+Use a massive ensemble of deep **tifa log drums**, a bold and haunting **bamboo suling flute** motif, wooden slit drums, rattan shakers, seed rattles, hand percussion, wooden clappers, and body percussion. Add acoustic double bass and cello for a low drone and tense pizzicato ostinato, with subtle low acoustic brass swells only as support. Keep the textures raw, organic, and grounded in wood, skin, stick, and bamboo.
+
+**Follow this structure precisely:**
+
+- **0–5 seconds — explosive opening:** Begin immediately on the first beat with a loud, hard, full-ensemble tifa strike. No fade-in or quiet opening. Full tribal drums hit together as the suling flute enters boldly above them.
+- **5–10 seconds — gradual drop-down:** Slowly reduce intensity. Thin out the drums one by one and pull back the volume, leaving sparse slit drum, shakers, distant suling, and a low acoustic drone. The mood becomes quiet, mysterious, and dangerous.
+- **10 seconds to the end — continuous build, no climax:** Build relentlessly from the sparse passage. Add layers gradually; make the tifa patterns denser and louder, repeat the suling motif with rising urgency, and intensify the acoustic string ostinato. Keep tension rising without a peak, release, or resolution. End while still building—either fade out or cut off abruptly at maximum suspense.
+
+**Mood arc:** explosive strike → mysterious calm → endless rising tension → unresolved ending.
+
+Epic cinematic dynamics, natural low-end from real tifa drums, wide stereo ensemble, and natural room ambience. Purely acoustic and instrumental: **no vocals, singing, chanting, choir, lyrics, speech, pop beat, EDM, or rock guitars.**

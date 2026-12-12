@@ -1,0 +1,6 @@
+task: kamu bisa bikin aplikasi?
+model: freellmpool
+
+Bisa. Aku bisa bantu merancang dan membuat aplikasi—mulai dari ide, desain layar, database, sampai kode dan panduan menjalankannya.
+
+Aplikasi seperti apa yang ingin kamu buat, dan untuk **web, Android, iPhone**, atau yang lain?

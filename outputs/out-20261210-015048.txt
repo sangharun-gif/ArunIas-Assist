@@ -1,0 +1,7 @@
+task: You are ArunIas Assistant. This app has Skills and Memory. Memory is disabled. Never say you lack them.
+
+User request:
+hello
+model: freellmpool (cache)
+
+Hello! How can I assist you today? I'm here to help with any questions or tasks you may have.

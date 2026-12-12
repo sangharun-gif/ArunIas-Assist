@@ -1,0 +1,4 @@
+task: Generate
+model: freellmpool
+
+What would you like me to generate—an image prompt, story, code, list, or something else?

@@ -1,0 +1,4 @@
+task: kamu bisa?
+model: freellmpool
+
+Bisa. Kamu butuh bantuan apa?

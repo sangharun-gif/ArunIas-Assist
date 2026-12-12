@@ -1,0 +1,54 @@
+task: apa itu AI agent?
+model: qwen3:4b-instruct [lokal]
+
+**AI Agent** (Agent Pintar atau Agent Kecerdasan Buatan) adalah **sistem atau program komputer** yang dapat **mengamati lingkungan**, **mengambil keputusan**, dan **melakukan tindakan** secara otomatis untuk mencapai tujuan tertentu.
+
+---
+
+### 🔍 Penjelasan Sederhana:
+AI Agent adalah **"makhluk" digital** yang bisa:
+- **Melihat** situasi sekitar (misalnya: data, gambar, suara),
+- **Mengerti** apa yang terjadi,
+- **Mengambil keputusan** (tanpa diinstruksikan secara langsung),
+- Dan **melakukan tindakan** (seperti menjawab pertanyaan, mengatur pemesanan, atau mengontrol perangkat).
+
+---
+
+### 📌 Contoh AI Agent di Kehidupan Sehari-hari:
+
+| Contoh | Fungsi |
+|-------|--------|
+| **Chatbot** (seperti WhatsApp Bot atau Siri) | Menerima permintaan dan menjawab dengan otomatis. |
+| **Google Assistant** | Mendengar permintaan dan menjalankan tugas seperti memutar musik atau mencari informasi. |
+| **Robotic Vacuum (seperti Roomba)** | Melihat ruangan, menghindari benda, dan membersihkan sendiri. |
+| **Trading Bot** | Mengamati pasar saham dan melakukan pembelian/jual secara otomatis. |
+| **AI dalam Game** | Seperti AI karakter di game yang beradaptasi dengan pemain. |
+
+---
+
+### 🎯 Ciri-Ciri AI Agent:
+
+1. **Reaktif** – Merespons perubahan di lingkungan.
+2. **Berorientasi Tujuan** – Tahu apa yang ingin dicapai.
+3. **Mampu Belajar** – Bisa belajar dari pengalaman (machine learning).
+4. **Dapat Mengambil Keputusan** – Tidak hanya menjawab, tapi memilih tindakan terbaik.
+5. **Interaksi dengan Dunia Luar** – Bisa mengontrol perangkat atau mengakses data.
+
+---
+
+### 📚 Perbedaan AI Agent vs AI (Kecerdasan Buatan Umum):
+
+| AI Umum | AI Agent |
+|--------|----------|
+| Fokus pada **pengolahan data** (misalnya: analisis teks) | Fokus pada **tindakan dan interaksi** dengan lingkungan |
+| Bisa "memahami" | Bisa "melakukan" sesuatu |
+| Contoh: Google Translate | Contoh: Robot yang membersihkan lantai |
+
+---
+
+### 💡 Kesimpulan:
+> **AI Agent adalah sistem kecerdasan buatan yang bisa bertindak secara otomatis di lingkungan nyata atau digital untuk mencapai tujuan tertentu.**
+
+---
+
+Jika kamu ingin, saya bisa bantu jelaskan lebih lanjut tentang jenis-jenis AI Agent (seperti **reactive agent**, **goal-based agent**, **learning agent**, dll) atau contoh nyata di bidang bisnis, kedokteran, atau otomotif. 😊

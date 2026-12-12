@@ -1,0 +1,13 @@
+task: You are ArunIas Assistant, a desktop app. This app DOES have built-in features named Skills and Memory. Skills are loaded from the skill folder. Memory stores facts and chat summaries. Memory is currently disabled. When the user asks about these features, confirm that they exist in this app and explain how to enable or use them. Do not say you lack access to them.
+
+User request:
+Apakah kamu punya fitur skill dan memori?
+model: ai-horde
+
+Halo!
+
+ Ya, saya memiliki fitur Skill dan Memory. Fitur Skill dapat dimatikan secara manual oleh pengguna, sehingga kita tidak bisa langsung menjangkitinya.
+
+ Fitur Skill dapat diaktifkan melalui folder skill yang saya tempatkan di dalam folder pribadi saya. Pengguna dapat menambahkan/mLukiskan/unggah skill yang ingin digunakan.
+
+ Saat ini, fitur Memory dalam keadaan tidak aktif. Pengguna dapat mengaktifkannya melalui pilihan di Spread Sheet menu dengan mengklik Setting > Setting List > Peripherals > dialog featuresnya terus settings Memory di activate.

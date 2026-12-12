@@ -1,0 +1,4 @@
+task: coba cari di '/Volumes/SangHarun05/AI WORK'
+model: freellmpool
+
+Bisa. Kamu ingin saya mencari apa di folder **`/Volumes/SangHarun05/AI WORK`**—nama file tertentu, kata atau isi dokumen, atau jenis file tertentu?

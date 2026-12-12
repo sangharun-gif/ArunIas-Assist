@@ -1,0 +1,45 @@
+name: Routing eval
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  routing-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt 2>/dev/null || true
+          pip install pytest sentence-transformers 2>/dev/null || true
+      - name: Check skill corpus
+        run: |
+          if [ ! -d skills ]; then
+            echo "::error::skills/ folder is missing. Routing eval would give a false result. Add the skill corpus to the repo."
+            exit 1
+          fi
+          count=$(find skills -mindepth 2 -maxdepth 2 -name SKILL.md -type f | wc -l | tr -d ' ')
+          if [ "$count" -eq 0 ]; then
+            echo "::error::skills/ folder is empty (no SKILL.md files). Routing eval would give a false result. Add the skill corpus to the repo."
+            exit 1
+          fi
+          echo "Skill corpus OK: $count skills."
+      - name: Run routing tests
+        run: |
+          PYTHONPATH=src python -m pytest -q tests/test_eval_skill_routing.py tests/test_skills.py
+      - name: Run labeled eval
+        run: |
+          PYTHONPATH=src python eval_skill_routing.py
+      - name: Run self-similarity eval (token)
+        env:
+          ENABLE_EMBEDDINGS: "0"
+        run: |
+          PYTHONPATH=src python eval_hit1.py

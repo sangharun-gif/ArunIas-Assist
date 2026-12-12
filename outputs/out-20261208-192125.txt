@@ -1,0 +1,4 @@
+task: siapa presiden Indonesia?
+model: qwen3:4b-instruct [freellmpool]
+
+Presiden Indonesia saat ini adalah Prabowo Subianto.

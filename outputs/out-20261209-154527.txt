@@ -1,0 +1,4 @@
+task: semacam MCP
+model: ai-horde
+
+MCP (Modelo Komputer) dari Dell?

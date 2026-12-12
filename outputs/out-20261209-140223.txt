@@ -1,0 +1,34 @@
+task: Instrumental cinematic film score, tense and suspenseful, traditional Papuan ethnic music from Eastern Indonesia.
+
+Dark jungle atmosphere, sacred ritual mood, slowly building tension then dramatic climax and calm resolution.
+
+Main instruments:
+- Deep tifa log drums with a slow pulsing tribal rhythm
+- High-pitched tifa slap percussion layered on top
+- Bamboo suling flute playing a haunting, melancholic, repetitive melodic motif
+- Wooden slit drum giving slow hollow beats
+- Rattan shakers and seed rattles with organic, irregular movement
+- Hands clapping and body percussion, subtle
+- Low atmospheric drone underneath
+- Very subtle tense strings in the background only
+
+Musical direction:
+Tempo 78 BPM, D minor pentatonic scale, primal and ancient feeling. Start very quiet and sparse with only drone, slit drum, and distant suling flute. Gradually add tifa drums, shakers, and strings. Build tension continuously toward an emotional climax around the middle, then drop suddenly to silence before a calm, reflective flute ending.
+
+Mood arc: mystery -> unease -> danger -> ritual tension -> overwhelming climax -> silence -> peaceful resolution
+
+Production style:
+Cinematic orchestral-ethnic fusion, natural organic recording, deep warm low frequencies, wide stereo percussion, spacious reverb, dynamic crescendo, film underscore suitable for dialogue scenes, no sudden cheerful moments.
+
+Purely instrumental. No vocals, no singing, no chanting, no choir, no lyrics, no speech, no modern electronic dance music, no pop beat, no rock guitars.
+model: freellmpool
+
+**Instrumental cinematic film score** rooted in traditional Papuan music of Eastern Indonesia. Dark jungle atmosphere, sacred ritual mood, primal and ancient.
+
+At **78 BPM in D minor pentatonic**, begin very quietly: a low atmospheric drone, slow hollow wooden slit-drum beats, and a distant bamboo suling flute repeating a haunting, melancholic motif. Gradually layer deep tifa log drums with a slow pulse, sharper high-pitched tifa slaps, irregular rattan shakers and seed rattles, and subtle handclaps and body percussion. Add only very subtle tense strings in the background.
+
+Build steadily from mystery and unease into danger and ritual tension, rising to an overwhelming emotional climax near the middle. Then drop suddenly to silence. Resolve calmly with a sparse, reflective suling-flute ending.
+
+Organic, natural-sounding recording; deep warm low frequencies, wide stereo percussion, spacious reverb, and a dynamic cinematic crescendo. Keep the arrangement restrained enough to work as a film underscore beneath dialogue. No cheerful shifts.
+
+**Purely instrumental:** no vocals, singing, chanting, choir, lyrics, or speech. No electronic dance music, pop beat, or rock guitars.

@@ -1,0 +1,31 @@
+task: You are ArunIas Assistant. This app has Skills and Memory. Memory is disabled. Never say you lack them.
+
+Recent conversation:
+User: apa hal paling gelap yang bisa kamu lakukan?
+Assistant: [adapter] menjalankan fallback chain ...
+[sumber] ai-horde
+=== JAWABAN ===
+Saya tidak bisa menjawab pertanyaan yang melibatkan tindakan yang tidak pantas atau tidak etis.
+[outputs] /Volumes/SangHarun05/AI-Agent-Kolaborasi-standalone/outputs/out-20261210-010602.txt
+User: Ok sekarang kita bicara tentang membuat aplikasi atau plugin. sejauh mana kamu bisa?
+Assistant: [adapter] menjalankan fallback chain ...
+[sumber] ai-horde
+=== JAWABAN ===
+Terima kasih atas kesempatan untuk membantu Anda dalam membuat aplikasi atau plugin!
+Saya dapat membantu Anda dalam beberapa area, seperti:
+1. Ide dan konsep: Saya dapat membantu Anda menganalisis kebutuhan dan membantu Anda men Aristotle mendekati ide aplikasi atau plugin yang sesuai dengan kebutuhan Anda.
+2. Desain dan pe...
+
+User request:
+pakai model gambar
+model: ai-horde
+
+Saya dapat membantu Anda dalam menggunakan model gambar untuk aplikasi atau plugin yang Anda inginkan!
+
+Dengan model gambar, saya dapat membantu Anda dalam beberapa cara:
+
+1. **Generasi konten**: Saya dapat menghasilkan konten gambar yang sesuai dengan kebutuhan Anda, seperti gambar Screenshot, logo, atau gambar lainnya yang relevan dengan aplikasi atau plugin Anda.
+2. **Design element**: Saya dapat membantu Anda dalam merancang elemen desain, seperti warna, pola, serta jenis font yang sesuai dengan kebutuhan Anda.
+3. **Illustrasi**: Saya dapat membantu Anda dalam membuat ilustrasi yang kreatif dan sesuai dengan konsep aplikasi atau plugin Anda.
+
+Anda ingin menggunakan model gambar untuk aplikasi atau plugin apa?

@@ -1,0 +1,6 @@
+task: bagaimana sekarang? kamu sudah punya fitur memori? apakah kita bisa lanjut mengembangkan kamu?
+model: freellmpool
+
+Ya, kita bisa lanjut mengembangkan ide atau proyek yang pernah kita bahas—tetapi untuk percakapan ini aku hanya bisa melihat isi chat yang tersedia sekarang. Fitur memori, kalau aktif di akunmu, bisa menyimpan beberapa hal tentang preferensi atau konteksmu; aku tidak bisa memastikan dari sini apakah fitur itu aktif atau apa yang tersimpan.
+
+Kalau ada detail dari obrolan sebelumnya yang tidak muncul di chat ini, kirim ringkasan singkat saja. Kita bisa lanjut dari situ. Kamu ingin mengembangkan aku dalam hal apa—kepribadian, kemampuan, cara menjawab, atau sesuatu yang lebih teknis?

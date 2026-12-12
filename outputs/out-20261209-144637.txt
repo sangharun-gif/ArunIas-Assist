@@ -1,0 +1,4 @@
+task: jelaskan AI dalam 2 kalimat
+model: freellmpool
+
+AI (kecerdasan buatan) adalah teknologi yang memungkinkan komputer meniru kemampuan manusia, seperti belajar, memahami bahasa, dan mengenali pola. AI digunakan untuk membantu berbagai tugas, mulai dari merekomendasikan film hingga menganalisis data dan menjawab pertanyaan.

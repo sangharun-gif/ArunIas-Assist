@@ -1,0 +1,12 @@
+task: gimana caranya aku bisa memberimu akses ke folderku jika aku perintahkan?
+model: freellmpool
+
+Bisa, tapi hanya kalau platform yang kamu pakai menyediakan fitur unggah atau koneksi ke penyimpanan—aku tidak bisa mengakses folder di perangkatmu secara langsung atau terus memantaunya.
+
+Pilihan yang bisa kamu pakai:
+
+- **Unggah file** lewat tombol lampiran, lalu beri tahu file mana yang perlu kuperiksa.
+- **Pilih folder dari konektor** (misalnya Google Drive atau layanan lain), jika tersedia di aplikasi ini. Kamu biasanya perlu menyetujui izin aksesnya.
+- **Tempelkan isi atau kirim tangkapan layar** jika hanya perlu bantuan untuk beberapa file.
+
+Setelah akses atau file diberikan, kamu bisa memberi instruksi seperti, “Periksa laporan di folder ini dan rangkum.” Aku hanya bisa menggunakan file yang memang kamu bagikan atau izinkan melalui fitur tersebut—bukan membuka folder lain sendiri.

@@ -1,0 +1,194 @@
+[
+  {
+    "query": "ringkas artikel berita ini menjadi poin utama",
+    "expected": "cp-text-summarizer"
+  },
+  {
+    "query": "ringkas email panjang ini dan sebutkan tindakan yang perlu dilakukan",
+    "expected": "ex-email-summary"
+  },
+  {
+    "query": "cari bug syntax dan logika dalam kode python ini",
+    "expected": "cp-code-debugger"
+  },
+  {
+    "query": "diagnosa bug dari pesan error dan stack trace",
+    "expected": "ex-bug-diagnose"
+  },
+  {
+    "query": "terjemahkan teks antara indonesia dan inggris",
+    "expected": "ex-translate"
+  },
+  {
+    "query": "terjemahkan teks ke bahasa jepang",
+    "expected": "af-translator-free"
+  },
+  {
+    "query": "terjemahkan teks antar bahasa",
+    "expected": "cp-language-translator"
+  },
+  {
+    "query": "parafrase kalimat ini supaya lebih jelas",
+    "expected": "cp-text-paraphraser"
+  },
+  {
+    "query": "parafrase paragraf ini dengan gaya formal dan singkat",
+    "expected": "af-paraphraser"
+  },
+  {
+    "query": "susun draf email profesional ke atasan tentang deadline",
+    "expected": "cp-email-drafter"
+  },
+  {
+    "query": "buat notulen meeting formal dari transkrip rapat",
+    "expected": "cp-meeting-minutes"
+  },
+  {
+    "query": "ubah transkrip meeting menjadi catatan terstruktur",
+    "expected": "ex-meeting-notes"
+  },
+  {
+    "query": "buat query sql untuk menghitung pesanan per pelanggan",
+    "expected": "cp-sql-query-builder"
+  },
+  {
+    "query": "buat regex untuk validasi format email",
+    "expected": "cp-regex-generator"
+  },
+  {
+    "query": "format dan validasi string json ini",
+    "expected": "cp-json-formatter"
+  },
+  {
+    "query": "buat tabel markdown dari data csv",
+    "expected": "cp-markdown-table-maker"
+  },
+  {
+    "query": "buat pesan commit dari diff git",
+    "expected": "cp-git-commit-message"
+  },
+  {
+    "query": "buat unit test untuk fungsi hitung total",
+    "expected": "cp-unit-test-generator"
+  },
+  {
+    "query": "tulis dokumentasi api untuk endpoint users",
+    "expected": "cp-api-doc-writer"
+  },
+  {
+    "query": "ekstrak teks dari file pdf",
+    "expected": "cp-pdf-text-extractor"
+  },
+  {
+    "query": "review pull request untuk bug dan kualitas kode",
+    "expected": "ex-code-review"
+  },
+  {
+    "query": "kembangkan prompt gambar untuk comfyui dan flux",
+    "expected": "af-image-prompt-enhancer"
+  },
+  {
+    "query": "perbaiki prompt gambar sederhana",
+    "expected": "cp-image-prompt-enhancer"
+  },
+  {
+    "query": "create A/B test variants for my landing page",
+    "expected": "af-ab-test-generator"
+  },
+  {
+    "query": "write SEO affiliate blog review of a product",
+    "expected": "af-affiliate-blog-builder"
+  },
+  {
+    "query": "create a linktree style bio link page",
+    "expected": "af-bio-link-deployer"
+  },
+  {
+    "query": "design bonus package for affiliate offer",
+    "expected": "af-bonus-stack-builder"
+  },
+  {
+    "query": "jelaskan kode python ini baris per baris",
+    "expected": "af-code-explainer"
+  },
+  {
+    "query": "write X vs Y comparison blog post",
+    "expected": "af-comparison-post-writer"
+  },
+  {
+    "query": "check affiliate content for FTC compliance",
+    "expected": "af-compliance-checker"
+  },
+  {
+    "query": "repurpose my blog into tweets and linkedin posts",
+    "expected": "af-content-repurposer"
+  },
+  {
+    "query": "create a drip campaign for welcome emails",
+    "expected": "af-email-drip-sequence"
+  },
+  {
+    "query": "plan affiliate funnel from traffic to revenue",
+    "expected": "af-funnel-planner"
+  },
+  {
+    "query": "deploy affiliate site to github pages",
+    "expected": "af-github-pages-deployer"
+  },
+  {
+    "query": "write how-to guide",
+    "expected": "af-how-to-tutorial-writer"
+  },
+  {
+    "query": "map keywords into topical clusters",
+    "expected": "af-keyword-cluster-architect"
+  },
+  {
+    "query": "build affiliate landing page html",
+    "expected": "af-landing-page-creator"
+  },
+  {
+    "query": "write top 10 best tools listicle",
+    "expected": "af-listicle-generator"
+  },
+  {
+    "query": "write paid ad copy for affiliate offer",
+    "expected": "af-paid-ad-copy-writer"
+  },
+  {
+    "query": "parafrase teks dengan gaya berbeda",
+    "expected": "af-paraphraser"
+  },
+  {
+    "query": "write reddit post recommending affiliate product",
+    "expected": "af-reddit-post-writer"
+  },
+  {
+    "query": "audit blog post for SEO issues",
+    "expected": "af-seo-audit"
+  },
+  {
+    "query": "create 30 day social media calendar",
+    "expected": "af-social-media-scheduler"
+  },
+  {
+    "query": "ringkas artikel menjadi ringkasan singkat",
+    "expected": "af-summarizer-free"
+  },
+  {
+    "query": "write tiktok script for affiliate product",
+    "expected": "af-tiktok-script-writer"
+  },
+  {
+    "query": "conduct SWOT analysis for company",
+    "expected": "bp-swot-analysis"
+  },
+  {
+    "query": "map industry value chain",
+    "expected": "bp-value-chain"
+  },
+  {
+    "query": "review kode untuk bug dan keamanan",
+    "expected": "ex-code-review"
+  }
+]

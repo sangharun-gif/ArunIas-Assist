@@ -1,0 +1,4 @@
+task: hello
+model: freellmpool (cache)
+
+Hello! How can I help you today?

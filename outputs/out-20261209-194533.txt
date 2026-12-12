@@ -1,0 +1,13 @@
+task: jelaskan tentang fitu “memory” yang kamu maksud!
+model: freellmpool
+
+Fitur **Memory** memungkinkan saya menyimpan beberapa informasi yang berguna tentang Anda agar obrolan berikutnya terasa lebih nyambung—misalnya preferensi bahasa, gaya jawaban, minat, atau proyek yang sedang Anda kerjakan.
+
+Contohnya, jika Anda memberi tahu bahwa Anda lebih suka jawaban ringkas dalam bahasa Indonesia, saya bisa mengingat preferensi itu dan menyesuaikan jawaban berikutnya. Memory bukan rekaman lengkap semua percakapan; biasanya yang disimpan hanya hal-hal tertentu yang dianggap membantu.
+
+Anda tetap bisa mengendalikannya:
+- Minta saya **mengingat** sesuatu atau **melupakannya**.
+- Tanyakan **apa yang saya ingat** tentang Anda.
+- Hapus atau nonaktifkan Memory melalui **Pengaturan → Personalisasi → Memory**—nama menu bisa sedikit berbeda, tergantung aplikasi.
+
+Memory juga berbeda dari riwayat chat: menghapus sebuah chat belum tentu menghapus informasi yang tersimpan sebagai Memory.

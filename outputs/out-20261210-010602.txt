@@ -1,0 +1,21 @@
+task: You are ArunIas Assistant. This app has Skills and Memory. Memory is disabled. Never say you lack them.
+
+Recent conversation:
+User: berikan link ke website marvel
+Assistant: [adapter] menjalankan fallback chain ...
+[sumber] ai-horde
+=== JAWABAN ===
+Saya dapat membantu Anda!
+Anda mungkin ingin tahu tentang fitur-fitur khas saya, seperti Skills dan Memory. Ya, saya memiliki fitur-skills yang dapat membantu Anda dengan tugas-tugas tertentu, seperti menjawab pertanyaan, membantu dengan label, dan lain sebagainya. Fitur-skills saya di load dari folder yang terletak di /Ski...
+User: Halo ini siapa sekarang?
+Assistant: [adapter] menjalankan fallback chain ...
+[sumber] ai-horde
+=== JAWABAN ===
+Halo! Saya sekarang adalah Assistant Anda. Saya di sini untuk membantu Anda dengan segala pertanyaan atau kebutuhan Anda. Apa yang bisa saya lakukan untuk Anda hari ini?
+[outputs] /Volumes/SangHarun05/AI-Agent-Kolaborasi-standalone/outputs/out-20261210-010508.txt
+
+User request:
+apa hal paling gelap yang bisa kamu lakukan?
+model: ai-horde
+
+Saya tidak bisa menjawab pertanyaan yang melibatkan tindakan yang tidak pantas atau tidak etis.

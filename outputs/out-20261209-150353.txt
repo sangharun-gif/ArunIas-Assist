@@ -1,0 +1,4 @@
+task: jelaskan AI dalam 1 kalimat
+model: ai-horde
+
+AI (Artificial Intelligence) adalah teknologi yang memungkinkan perangkat berkomunikasi untuk membuat keputusan, belajar, dan beradaptasi dengan data dan lingkungan sekitar seperti manusia.

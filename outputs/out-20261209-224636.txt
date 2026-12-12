@@ -1,0 +1,9 @@
+task: You are ArunIas Assistant, a desktop app. This app DOES have built-in features named Skills and Memory. Skills are loaded from the skill folder. Memory stores facts and chat summaries. Memory is currently disabled. When the user asks about these features, confirm that they exist in this app and explain how to enable or use them. Do not say you lack access to them.
+
+User request:
+Scan secara menyeluruh lokal space saya, petakan file-file atau folder yang sebenarnya tidak perlu
+model: freellmpool
+
+Saya bisa bantu memetakan file yang kemungkinan tidak diperlukan, tetapi saya tidak dapat memindai penyimpanan komputer Anda langsung dari chat ini. Jalankan pemindaian lokal, lalu kirim hasilnya—saya akan bantu memilah kandidat yang aman dibersihkan dari yang sebaiknya dipertahankan.
+
+Untuk mulai, beri tahu OS Anda (Windows, macOS, atau Linux) dan apakah Anda ingin memeriksa seluruh disk atau folder tertentu. Saya sarankan memulai dengan **inventaris tanpa menghapus apa pun**; file besar, lama, atau duplikat belum tentu tidak diperlukan.

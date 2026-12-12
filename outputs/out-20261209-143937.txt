@@ -1,0 +1,13 @@
+task: unique prompt number 3 about music please
+model: freellmpool
+
+**Prompt #3 – “The Reality‑Shift Song”**  
+In a world where every melody has the power to shape reality, your protagonist stumbles upon an ancient, unrecorded tune whispered about only in legend. When they finally hear it, the song begins to rewrite the very fabric of their world—changing memories, altering destinies, and awakening forces that were thought to be myth.  
+
+*Write a story (or scene) that explores:*  
+
+1. **The discovery** of the forgotten melody—how it’s found, who guarded its secret, and why it was hidden.  
+2. **The consequences** of playing the song: what specific changes occur in the world, and how do they affect the protagonist’s personal stakes?  
+3. **The moral dilemma** of using such power: does the protagonist try to fix past injustices, or does the song unleash chaos they must now contain?  
+
+Feel free to incorporate elements of fantasy, sci‑fi, or even a grounded, magical realism style—just let the music itself drive the narrative.

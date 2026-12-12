@@ -1,0 +1,20 @@
+task: Buat dari awal sampai jadi
+model: ai-horde
+
+Berikut adalah contoh proses pembuatan sesuatu dari awal sampai jadi:
+
+**Misalnya: Pembuatan Permen**
+
+**Awal (Pembuatan Rakit)**
+
+1. Tentu pertama, kita perlu membuat rakit sebagai bahan dasar permen. Rakit ini terdiri dari tepung terigu, air, dan gula pasir.
+2. Campurkan tepung terigu, gula pasir, dan sedikit minyak dalam sebuah wajan. Masak hingga rakit menjadi lembut dan tidak terlalu berg Antiio.
+3. Angkat rakit dari api dan biarkan dingin.
+
+**Sampai Jadi (Pembuatan Permen)**
+
+1. Setelah rakit dingin, kita dapat membuat permen dengan menambahkan bahan pengempal seperti mentega, gula aren, dan aroma permen.
+2. Campurkan rakit dengan mentega, gula aren, dan aroma permen dalam sebuah wajan. Masak hingga permen menjadi kental dan memiliki rasa yang lezat.
+3. Angkat permen dari api dan biarkan dingin sebelum disajikan.
+
+Dalam contoh di atas, kita memulai dengan membuat rakit dari tepung terigu, gula pasir, dan sedikit minyak. Kemudian, kita menambahkan bahan pengempal seperti mentega, gula aren, dan aroma permen untuk membuat permen yang lezat dan memiliki rasa yang khas.

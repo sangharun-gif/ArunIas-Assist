@@ -1,0 +1,4 @@
+task: Kamu sduah bisa melihat berkas di lokal space saya?
+model: freellmpool
+
+Belum. Saya tidak bisa melihat berkas di ruang lokalmu kecuali kamu mengunggahnya ke chat atau menempelkan isinya di sini.

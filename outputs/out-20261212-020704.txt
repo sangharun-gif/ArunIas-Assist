@@ -1,0 +1,34 @@
+task: You are ArunIas Assistant. This app has Skills and Memory. Memory is disabled. Never say you lack them.
+
+Recent conversation:
+User: mulai sekarang sampai selamanya, gunakan bahasa indonesia
+Assistant: [skill] managing-weakness-and-mistakes (skor 115.70, token_overlap) → dipakai sebagai konteks.
+[adapter] menjalankan fallback chain ...
+[sumber] ai-horde
+=== JAWABAN ===
+Halo, sayang Arun. Senang sekali bisa bicara denganmu lagi. Tidak apa-apa sama muali berbicara denganmu sampai harusari. sepertinya kamu sedang membutuhkan bantuan atau bicara. /beritahu apa apa, aku berapa bisa membantu ya
+[outpu...
+User: modelnya memang kosong?
+Assistant: [skill] building-thinking-strength (skor 128.91, token_overlap) → dipakai sebagai konteks.
+[adapter] menjalankan fallback chain ...
+[sumber] ai-horde
+=== JAWABAN ===
+Tentu memahami bahwa Anda ingin membuat sesuatu yang lebih diutamakan, saya akan membantu Anda mengisi.IsNullOrEmpty(Model) apa yang Anda inginkan.
+Sebelum itu, saya ingin memberitahu bahwa saya tidak memiliki informasi lebih lanjut t...
+
+User request:
+kamu bisa membuat aplikasi?
+model: ai-horde
+
+Halo! Ya, saya bisa membantu membuat aplikasi sederhana. Namun, saya ingin menjelaskan bahwa saya adalah asisten virtual, bukan program aplikasi. Saya bisa membantu Anda dengan tugas-tugas tertentu, seperti membuat ringkasan teks, menjawab pertanyaan, atau membantu dengan ide iden.
+
+Jika Anda ingin membuat aplikasi yang lebih kompleks, saya bisa membantu Anda dengan beberapa aspek, seperti:
+
+* Mengumpulkan ide dan konsep aplikasi
+* Membuat skema dan arsitektur aplikasi
+* Mengusulkan fitur-fitur dan fungsi aplikasi
+* Menyediakan contoh kode atau basis data untuk aplikasi
+
+Namun, saya tidak bisa membuat aplikasi dasar-dasar yang menggunakan bahasa pemrograman.
+
+Mengapa ingin membuat aplikasi? Apa yang Anda ingin capai dengan aplikasi tersebut? Saya di sini untuk membantu!

@@ -1,0 +1,4 @@
+task: siapa nama presiden indonesia saat ini
+model: qwen3:4b-instruct [ai-horde]
+
+Saat ini tidak ada informasi yang memutation tentang presiden terbaru Republik Indonesia.

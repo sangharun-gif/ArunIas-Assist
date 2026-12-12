@@ -1,0 +1,6 @@
+task: apakah aku bisa memintmau membuat sebuah skripsi dengan mengambil data-data dari internet, lalu kamu simpan sebagai preferensi kamu?
+model: freellmpool
+
+Bisa. Saya dapat membantu menyusun skripsi berdasarkan data dan sumber dari internet—misalnya mencari topik, merancang struktur, merangkum literatur, mengolah data yang kamu berikan, sampai menyunting draf. Namun, sumber dan klaimnya perlu dicek serta dicantumkan dengan benar, dan kamu tetap perlu meninjau hasilnya agar sesuai dengan pedoman kampus dan pekerjaanmu sendiri.
+
+Untuk “menyimpan sebagai preferensi”, saya bisa mengikuti preferensi itu selama percakapan ini. Saya belum tentu bisa mengingatnya di percakapan lain; itu bergantung pada apakah fitur memori tersedia dan aktif di akunmu. Kamu bisa mulai dengan memberi tahu topik, jurusan, format sitasi, dan aturan kampusmu.

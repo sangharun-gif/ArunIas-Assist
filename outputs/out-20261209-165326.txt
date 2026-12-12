@@ -1,0 +1,40 @@
+task: buatkan aplikasi sederhana untuk transkrip wawancara dari timeline adobe premiere pro. entah itu plugin atau uxp. ada saran?
+model: freellmpool
+
+Bisa. Untuk versi sederhana, saya sarankan **aplikasi pendamping berbasis web/desktop**, bukan plugin Premiere dulu.
+
+### Alur yang paling praktis
+
+1. Di Premiere, ekspor audio wawancara—atau gunakan audio dari klip sumber.
+2. Masukkan file ke aplikasi.
+3. Aplikasi menjalankan speech-to-text, misalnya **Whisper** secara lokal atau layanan transkripsi berbasis API.
+4. Hasilnya ditampilkan sebagai daftar ucapan dengan **timestamp**.
+5. Ekspor ke **SRT**, **CSV**, atau format lain yang bisa dipakai kembali di Premiere.
+
+Contoh hasil:
+
+```text
+00:00:12.400 — Narasumber: Waktu itu kami mulai dari…
+00:00:18.950 — Pewawancara: Tantangan terbesarnya apa?
+```
+
+### Plugin atau aplikasi pendamping?
+
+- **Aplikasi pendamping**: paling cepat dibuat dan lebih mudah diuji. Bisa berupa web app lokal atau desktop app dengan Tauri/Electron.
+- **Panel UXP**: cocok kalau ingin pengguna menjalankan proses dari dalam Premiere—misalnya memilih sequence dan mengekspor transkrip lewat panel. Periksa dulu kemampuan API UXP Premiere untuk versi yang ditargetkan, terutama akses sequence, audio, dan ekspor; jangan mengasumsikan semua hal yang bisa dilakukan ekstensi lama juga tersedia di UXP.
+- **Plugin native**: kemungkinan berlebihan untuk kebutuhan awal. Lebih banyak pekerjaan integrasi dan pemeliharaan.
+
+### MVP yang saya sarankan
+
+Mulai dari **aplikasi pendamping** dengan fitur:
+
+- unggah audio/video;
+- transkripsi Bahasa Indonesia;
+- timestamp per kalimat atau segmen;
+- edit dan koreksi hasil;
+- ekspor SRT/CSV;
+- opsi transkripsi lokal untuk menjaga privasi.
+
+Setelah alurnya terbukti berguna, baru buat panel Premiere untuk mengurangi langkah impor-ekspor. Satu detail yang perlu dipikirkan sejak awal: bila pengguna memakai sequence hasil edit, transkrip dari audio sumber belum tentu cocok dengan timeline karena potongan, perpindahan klip, atau perubahan kecepatan. Untuk versi pertama, batasi ke **satu file wawancara utuh**; pemetaan akurat ke sequence bisa jadi tahap berikutnya.
+
+Kalau mau, saya bisa bantu susun rancangan MVP atau langsung buatkan kerangka aplikasinya.

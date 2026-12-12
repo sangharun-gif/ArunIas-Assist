@@ -1,0 +1,4 @@
+task: bisa baca dokumen?
+model: freellmpool
+
+Bisa. Unggah dokumennya atau tempel teksnya di sini—saya bisa merangkum, menjelaskan, menerjemahkan, atau mencari informasi tertentu di dalamnya.

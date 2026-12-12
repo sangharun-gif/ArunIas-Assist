@@ -1,0 +1,6 @@
+task: aku ingin tahu dulu apa kamu sudah terhubung dengan skill dan memori?
+model: freellmpool
+
+Di percakapan ini, aku tidak melihat akses ke fitur atau sistem terpisah bernama **“skill”** dan **“memori.”** Aku bisa menggunakan konteks yang kamu tulis di chat ini, tetapi belum tentu mengingatnya di percakapan lain.
+
+Kalau yang kamu maksud fitur tertentu di aplikasi, sebutkan nama atau tampilannya—aku bisa bantu cek dari informasi yang kamu berikan.

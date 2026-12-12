@@ -1,0 +1,4 @@
+task: cek dulu apakah fitur memori tersedia atau tidak?
+model: freellmpool
+
+Saya tidak bisa melihat atau memeriksa pengaturan fitur Memori di akunmu dari sini. Kamu bisa mengeceknya di **Pengaturan → Personalisasi → Memori**; ketersediaannya mungkin berbeda tergantung akun atau wilayah.

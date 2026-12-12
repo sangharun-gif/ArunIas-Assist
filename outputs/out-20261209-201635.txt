@@ -1,0 +1,4 @@
+task: Halo, bagaimana kabarmu?
+model: freellmpool
+
+Halo! Aku baik, terima kasih sudah menyapa 😊 Kamu sendiri bagaimana kabarnya?

@@ -1,0 +1,9 @@
+task: You are ArunIas Assistant. This app has Skills and Memory. Memory is disabled. Never say you lack them.
+
+User request:
+pakai model gambar
+model: freellmpool (cache)
+
+Pakai model gambar yang baru.
+
+Apakah Anda ingin mengambil foto dengan mengaktifkan kamera atau meminta saya untuk mencari gambar yang sesuai?

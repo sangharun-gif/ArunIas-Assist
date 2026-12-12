@@ -1,0 +1,9 @@
+task: MCP untuk resolve dan capcut
+model: freellmpool
+
+Kalau maksudmu **MCP untuk menghubungkan Resolve dan CapCut**, belum ada MCP resmi yang umum dipakai langsung untuk mengontrol keduanya.
+
+- **DaVinci Resolve:** bisa dikendalikan lewat scripting API (Python/Lua). Ada proyek MCP pihak ketiga yang menjembatani MCP ke Resolve, tetapi dukungan dan keamanannya perlu dicek.
+- **CapCut:** belum punya API publik yang setara untuk mengontrol editor desktop lewat MCP. Biasanya alurnya memakai ekspor/impor file, atau otomasi antarmuka—yang cenderung lebih rapuh.
+
+Kamu ingin **menghubungkan keduanya dengan AI/MCP**, atau sedang mencari **MCP server tertentu untuk diinstal**?

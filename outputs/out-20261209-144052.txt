@@ -1,0 +1,4 @@
+task: unique prompt number 6 about music please
+model: freellmpool
+
+**6.** If your life had a soundtrack, what song would be playing during this chapter—and what makes it fit?

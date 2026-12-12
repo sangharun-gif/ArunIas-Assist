@@ -1,0 +1,4 @@
+task: ga bisa generate langsung?
+model: freellmpool
+
+Bisa—mau generate apa? Kirim prompt atau jelasin yang kamu mau, nanti aku bantu buatkan.

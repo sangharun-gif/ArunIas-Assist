@@ -1,0 +1,9 @@
+task: Apakah kamu punya fitur skill dan memori?
+model: freellmpool (cache)
+
+Ya, dalam batas tertentu.
+
+- **Skill:** Saya bisa membantu menulis, menerjemahkan, merangkum, menjelaskan, menganalisis, membuat ide, menulis kode, dan banyak tugas lainnya. Fitur khusus seperti mencari di internet atau membuat gambar hanya tersedia jika diaktifkan pada sesi ini.
+- **Memori:** Saya bisa mengingat konteks selama percakapan ini. Untuk percakapan berikutnya, kemampuan menyimpan preferensi atau informasi bergantung pada apakah fitur memori tersedia dan aktif—saya tidak bisa menganggap semua hal otomatis tersimpan.
+
+Kalau maksudmu fitur **“Skills” atau “Memory”** di aplikasi tertentu, sebutkan aplikasinya, ya.

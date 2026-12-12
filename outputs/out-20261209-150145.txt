@@ -1,0 +1,4 @@
+task: generate musik dengan prompt di atas
+model: freellmpool
+
+Bisa. Prompt musik yang dimaksud belum terlihat di chat ini—kirimkan promptnya, lalu saya bantu menyusunnya menjadi arahan musik yang siap dipakai di generator seperti Suno atau Udio.

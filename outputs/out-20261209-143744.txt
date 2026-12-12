@@ -1,0 +1,4 @@
+task: bisa bikin musik instrumental yang bagus?
+model: freellmpool
+
+Bisa. Aku bisa bantu merancang musik instrumental—mulai dari melodi, progresi akor, struktur lagu, sampai prompt untuk generator musik. Mau nuansanya seperti apa: santai, sinematik, sedih, epik, atau yang lain?

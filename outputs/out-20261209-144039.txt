@@ -1,0 +1,4 @@
+task: unique prompt number 1 about music please
+model: freellmpool (cache)
+
+**Prompt #1:** If your life had a soundtrack, what song would play during the opening credits—and what would the audience learn about you from it?

@@ -1,0 +1,34 @@
+# Fallback source priority configuration
+# (cost_usd_per_1k, capability_score_1_10, speed_score_1_10)
+# Lower cost = better. Free sources first, then by capability, then speed.
+#
+# The default free chain is built from this file: any available keyed source
+# with cost 0.0 (excluding keyless sources: key_env null in sources.json) is tried, in
+# (cost, -capability, -speed) order. Current tier: Groq > OpenRouter > Gemini.
+# Cost 0.0 = free tier, so it lands in free_options and ranks before paid sources.
+
+freellmpool: [0.0, 9, 8]      # 40 models, free, fast
+groq: [0.0, 10, 10]           # free plan (gpt-oss-120b), fastest
+openrouter: [0.0, 10, 7]      # openrouter/free, 100+ models
+gemini: [0.0, 8, 6]           # free tier (gemini-3.8-flash)
+nvidia: [0.0, 7, 5]           # free prototyping
+cloudflare: [0.0, 6, 5]       # free neurons
+cohere: [0.001, 5, 4]         # trial
+scaleway: [0.0, 5, 5]         # free tier EU
+ai-horde: [0.0, 4, 2]         # keyless, slow
+kilo-gateway: [0.0, 5, 6]     # keyless
+ovh: [0.0, 5, 5]              # keyless
+zhipu: [0.0, 6, 4]            # free flash
+lightning: [0.0, 5, 5]        # 40M tokens free
+aihubmix: [0.0, 7, 5]         # free models
+nous: [0.0, 5, 4]             # free models
+requesty: [0.0, 4, 3]         # router free models
+siliconflow: [0.0005, 7, 6]   # paid credits
+novita: [0.0005, 6, 6]
+deepinfra: [0.0005, 6, 6]
+hyperbolic: [0.0005, 6, 6]
+sambanova: [0.0, 6, 5]
+together: [0.0005, 7, 6]
+fireworks: [0.0005, 7, 6]
+mistral: [0.001, 7, 6]
+cloud: [0.002, 10, 8]         # OpenAI gpt-4o-mini approx

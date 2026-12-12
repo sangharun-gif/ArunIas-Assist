@@ -1,0 +1,6 @@
+task: folder skill kamu masih kosong? Kenapa?
+model: freellmpool
+
+Iya, kemungkinan folder `skill` yang terlihat di workspace ini memang masih kosong—saya tidak otomatis mengisi folder atau membuat berkas di sana. Skill yang bisa saya gunakan biasanya sudah disediakan lewat konfigurasi sistem, bukan disimpan sebagai file yang saya buat sendiri.
+
+Kalau kamu mengira ada skill tertentu di folder itu, sebutkan nama atau tujuannya; saya bisa bantu cek strukturnya atau menyiapkan isinya.

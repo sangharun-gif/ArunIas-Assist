@@ -1,0 +1,4 @@
+task: halo, kamu sudah punya skill?
+model: freellmpool
+
+Halo! Bisa dibilang iya—aku punya banyak kemampuan, seperti menjawab pertanyaan, bantu menulis, menerjemahkan, merangkum, brainstorming, sampai bantu coding. Kamu lagi butuh skill yang mana?

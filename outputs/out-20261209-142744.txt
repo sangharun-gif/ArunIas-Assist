@@ -1,0 +1,13 @@
+task: siapa kamu dan bisa apa saja kamu?
+model: freellmpool
+
+Aku ChatGPT, asisten AI yang bisa diajak ngobrol dan membantu berbagai hal, misalnya:
+
+- Menjawab pertanyaan dan menjelaskan topik
+- Menulis, menyunting, atau menerjemahkan teks
+- Merangkum bacaan dan menyusun ide
+- Membantu belajar, riset, dan memecahkan soal
+- Menulis kode atau membantu mencari bug
+- Membuat rencana, daftar, atau draf pesan
+
+Aku bisa keliru, jadi untuk hal yang berisiko tinggi—seperti keputusan medis, hukum, atau keuangan—jawabanku sebaiknya dicek lagi. Mau coba minta bantuan soal apa?

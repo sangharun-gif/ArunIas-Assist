@@ -1,0 +1,4 @@
+task: unique music test fallback
+model: freellmpool
+
+What do you mean by “unique music test fallback”? Are you asking for a fallback strategy when a music test fails, or for a distinctive test track or test case?

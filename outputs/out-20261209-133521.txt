@@ -1,0 +1,4 @@
+task: Sudah bisa bekerja?
+model: auto [ai-horde]
+
+Saya dapat men yawakan berbagai tugas dan aktivitas, dari menuliskan surat maupun menceritakan cerita, hingga membuat laman website, menciptakan gambar, hingga bermain game beserta berbagai jenis percakapan.

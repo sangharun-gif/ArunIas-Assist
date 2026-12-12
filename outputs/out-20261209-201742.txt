@@ -1,0 +1,14 @@
+task: baik, bagaimana sekarang ? kamu sudah punya fitur memory bukan? apalagi yang bisa kita lakukan untuk mengembangkan kemampuanmu?
+model: freellmpool
+
+Iya, **tergantung pengaturan akun dan sesi yang kamu pakai**: kalau fitur Memory aktif, aku bisa menyimpan beberapa hal yang berguna dari obrolan—misalnya preferensi bahasa atau proyek yang sedang kamu kerjakan—agar obrolan berikutnya terasa lebih nyambung. Tapi aku tidak otomatis mengingat semua percakapan, dan kamu bisa menanyakan apa yang kuingat atau meminta sesuatu dilupakan. Kamu juga bisa memberi tahu langsung, “Simpan ini sebagai preferensi,” atau “Jangan ingat ini.”
+
+Untuk “mengembangkan kemampuanku”, kamu bisa membantu aku bekerja makin pas dengan cara:
+
+- **Memberi konteks dan tujuan**: “Aku ingin jawaban praktis untuk pemula” atau “Bantu aku membandingkan opsi.”
+- **Menentukan gaya**: ringkas, santai, kritis, teknis, banyak contoh, dan sebagainya.
+- **Mengoreksi saat meleset**: bilang bagian mana yang kurang tepat—aku bisa menyesuaikan selama percakapan.
+- **Membangun proyek bersama**: latihan bahasa, menulis, belajar topik tertentu, merancang ide, atau membuat rencana.
+- **Menetapkan preferensi yang ingin diingat**, jika Memory tersedia dan aktif.
+
+Aku tidak bisa melatih atau mengubah model dasarku sendiri hanya lewat obrolan, tetapi masukanmu bisa membuat bantuanku **lebih sesuai dengan kebutuhanmu**. Mau kita mulai dengan menetapkan beberapa preferensi—misalnya bahasa, panjang jawaban, dan gaya ngobrol yang kamu suka?

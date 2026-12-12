@@ -1,0 +1,4 @@
+task: Halo, sudah bisa bekerja?
+model: freellmpool
+
+Halo! Sudah bisa 😊 Ada yang ingin kamu kerjakan?

@@ -1,0 +1,4 @@
+task: Kamu seperti tidak ingat apa yang kita bicarakan sebelumnya, kok jawabannya ga nyambung?
+model: freellmpool
+
+Maaf, iya—jawabanku tadi tampaknya tidak nyambung. Aku tidak melihat konteks percakapan sebelumnya di sini, jadi mungkin ada bagian yang terlewat. Coba kirim ulang pertanyaan atau poin terakhir yang kita bahas, nanti aku lanjutkan dari situ.

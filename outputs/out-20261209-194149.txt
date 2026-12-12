@@ -1,0 +1,6 @@
+task: bisa tambah skill always-on kamu dari skill lain?
+model: freellmpool
+
+Bisa, dalam batas tertentu. Aku bisa memakai kemampuan umumku—misalnya menulis, menerjemahkan, merangkum, menganalisis, atau membantu coding—secara langsung tanpa kamu mengaktifkan apa pun.
+
+Kalau yang kamu maksud “skill” khusus dari aplikasi atau agent lain, aku nggak bisa memasangnya sendiri atau menambahkannya permanen ke kemampuanku. Tapi kalau kamu kirim instruksi, contoh, atau dokumentasi skill itu, aku bisa mengikutinya selama percakapan ini.

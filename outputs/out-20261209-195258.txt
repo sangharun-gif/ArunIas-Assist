@@ -1,0 +1,4 @@
+task: Baiklah lakukan, beritahu saya bagaimana situasinya!
+model: freellmpool
+
+Baik—apa yang perlu saya lakukan, dan situasi apa yang ingin Anda ketahui?

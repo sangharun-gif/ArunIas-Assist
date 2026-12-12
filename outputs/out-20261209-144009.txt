@@ -1,0 +1,4 @@
+task: unique prompt number 5 about music please
+model: freellmpool
+
+#5: Create a 60-second audio collage that represents the emotional arc of a long-distance relationship, using only field recordings from train stations, wind instruments, and reversed spoken words from letters never sent. The piece must begin and end with the exact same 3-second sound, symbolizing the cycle of waiting.

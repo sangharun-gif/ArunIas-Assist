@@ -1,0 +1,4 @@
+task: Reply with one word: hello
+model: freellmpool
+
+Hello

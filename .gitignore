@@ -1,0 +1,33 @@
+# macOS metadata
+.DS_Store
+._*
+
+# Embedding cache
+.cache/
+
+# Secrets / local environment — never commit real keys
+.env
+.env.local
+.env.*.local
+
+# .env.example is a template and stays tracked
+
+# Run log (one JSON line per dispatch)
+run_log.jsonl
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyre/
+.coverage
+htmlcov/
+
+# Virtualenv / packaging
+.venv/
+venv/
+*.egg-info/
+dist/
+build/

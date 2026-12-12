@@ -1,0 +1,13 @@
+task: bisa jelaskan kenapa listrik bisa ada ac dan dc?
+model: freellmpool
+
+Bisa. **AC dan DC adalah dua cara aliran muatan listrik bergerak.**
+
+- **DC (arus searah)**: muatan mengalir ke satu arah secara tetap. Contohnya listrik dari baterai dan power bank.
+- **AC (arus bolak-balik)**: arah alirannya berganti-ganti secara teratur. Listrik dari stopkontak rumah umumnya AC; di Indonesia, arahnya berubah 50 kali per detik (50 Hz).
+
+Keduanya ada karena sumber dan kebutuhan listrik berbeda. Baterai menghasilkan tegangan dengan polaritas tetap, jadi arusnya DC. Generator pembangkit listrik biasanya menghasilkan AC karena perubahan arah arusnya mudah dibuat dengan generator dan tegangannya praktis dinaik-turunkan menggunakan transformator. Tegangan tinggi membuat listrik lebih efisien dikirim jarak jauh, lalu diturunkan sebelum masuk ke rumah.
+
+Perangkat elektronik seperti ponsel dan laptop biasanya membutuhkan DC. Karena itu, adaptor mengubah AC dari stopkontak menjadi DC. Sebaliknya, beberapa perangkat seperti motor tertentu bisa memakai AC langsung.
+
+Jadi, bukan listriknya berbeda jenis secara mendasar—yang berbeda adalah **pola arah alirannya**, dan masing-masing berguna untuk keperluan yang berbeda.

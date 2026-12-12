@@ -1,0 +1,8 @@
+task: misalnya aku ingin kamu mencari dari internet, pengetahuan tentang sastra dan bahasa indonesia apa bisa ditambahkan dalam always-on skill kamu?
+model: freellmpool
+
+Bisa. Aku bisa **mencari informasi di internet**—misalnya tentang teori sastra, sejarah sastra Indonesia, kaidah bahasa, KBBI, atau pedoman ejaan—lalu menggunakannya selama percakapan ini.
+
+Tapi aku tidak bisa menambahkan pengetahuan itu secara permanen ke “always-on skill” atau mengubah diriku sendiri. Kalau fitur **Memory** tersedia dan aktif, aku mungkin bisa menyimpan preferensi tentang cara kamu ingin aku membantu, tetapi bukan menginstal kumpulan pengetahuan baru. Kamu juga bisa memberi bahan atau instruksi khusus, dan aku akan menjadikannya acuan dalam obrolan ini.
+
+Kalau kamu mau, kita bisa mulai dengan menyusun **panduan kerja sastra dan bahasa Indonesia**—misalnya fokus pada kritik sastra, penyuntingan, EYD, atau penulisan kreatif.

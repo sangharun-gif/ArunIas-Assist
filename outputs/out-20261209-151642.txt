@@ -1,0 +1,4 @@
+task: kalau mau buildnya pake apa?
+model: freellmpool
+
+Tergantung yang mau kamu build apa—aplikasi web, mobile, game, atau project lain? Kirim konteks atau stack yang sedang dipakai, nanti aku saranin cara build-nya.

@@ -1,0 +1,4 @@
+task: saya ingin kamu punya fitur memory
+model: ai-horde
+
+Saya dapat menggunakan teknik-teknik seperti pengecekan di akhir kalimat atau pengulangan terbatas untuk mengoptimalkan respons yang sesuai untuk pertanyaan atau prompt yang Anda berikan, tetapi untuk fitur memory yang lebih sophisticated, seperti berbicara tentang pro dan kontra topik tertentu, mengingat percakapan seluruhnya, atau menggunakan konteks berabad-abad, saya saat ini memiliki batasan. Namun, saya dapat berkembang. Apakah Anda ingin tahu apa yang dapat saya lakukan dengan lebih baik?

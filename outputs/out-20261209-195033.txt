@@ -1,0 +1,8 @@
+task: lalu kenapa kamu ga bisa membuat fitur “memory” di folder skill x?
+model: freellmpool
+
+Karena fitur **memory** yang kamu maksud kemungkinan berada di luar kemampuan folder *skill* itu. Folder *skill* biasanya berisi instruksi atau materi yang dipakai saat skill dijalankan; ia bukan penyimpanan persisten yang otomatis bisa menulis dan membaca ingatan lintas percakapan.
+
+Kalau lingkunganmu menyediakan berkas yang bisa ditulis, memory sederhana bisa dibuat dengan menyimpan catatan ke file—misalnya `MEMORY.md` atau `memory.json`—lalu membaca dan memperbaruinya saat skill dijalankan. Tapi kalau akses tulis atau pemanggilan otomatisnya tidak tersedia, folder skill saja tidak bisa membuat memory yang benar-benar bertahan.
+
+Kamu sedang memakai platform atau struktur folder “skill x” yang mana? Dengan sedikit konteks, aku bisa jelaskan batasannya atau bantu rancang solusinya.

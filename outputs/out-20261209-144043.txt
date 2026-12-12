@@ -1,0 +1,4 @@
+task: unique prompt number 4 about music please
+model: freellmpool (cache)
+
+**Prompt 4:** If your life had a soundtrack, what song would be playing during the opening scene—and what would the scene show?

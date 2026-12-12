@@ -1,0 +1,37 @@
+task: saya mau buat musik instrumental
+model: freellmpool
+
+Berikut adalah panduan lengkap untuk kamu yang ingin membuat musik instrumental, dari nol hingga selesai:
+
+---
+
+### 1. Pahami Dulu Apa Itu Musik Instrumental
+Musik instrumental adalah musik **tanpa vokal/nyanyian**. Fokus utamanya ada pada melodi, harmoni, ritme, dan tekstur dari alat musik (bisa nyata atau digital). Kamu bisa membuatnya untuk background video, film, relaksasi, konsentrasi, atau sekadar ekspresi pribadi.
+
+---
+
+### 2. Alat yang Dibutuhkan (Untuk Pemula)
+
+| Alat | Fungsi | Contoh (Gratis / Murah) |
+|------|--------|------------------------|
+| **DAW** (Digital Audio Workstation) | Tempat kamu merekam, mengedit, dan mencampur musik | **Cakewalk** (Win, gratis), **GarageBand** (Mac, gratis), **LMMS** (Win/Mac/Linux, gratis), **BandLab** (browser, gratis) |
+| **Keyboard MIDI** (opsional) | Memainkan nada lebih mudah daripada klik mouse | Akai LPK25, atau gunakan keyboard komputer di DAW |
+| **Audio Interface** (opsional) | Hubungkan mikrofon/instrument nyata ke komputer | Focusrite Scarlett, Behringer UMC |
+| **VST / Plugin** | Suara instrumen virtual (piano, gitar, drum, sintesizer) | **Spitfire LABS** (gratis, berkualitas tinggi), **Vital** (sintesis, versi gratis ada), **Dexed** (FM synth gratis) |
+
+> **Tip:** Kamu tidak perlu membeli alat mahal untuk memulai. Laptop + DAW gratis sudah cukup.
+
+---
+
+### 3. Langkah-Langkah Pembuatan Musik Instrumental
+
+#### Langkah 1: Tentukan Konsep dan Mood
+Pertanyaan yang membantu:
+- Mau bikin musik yang tenang, dramatis, senang, atau gelap?
+- Untuk apa? (YouTube, game, film, belajar, meditasi)
+- Genre apa? (Lihat rekomendasi di bawah)
+
+#### Langkah 2: Buat Dasar Melodi atau Chord
+Pilih salah satu:
+- **Mulai dari melodi:** Buat barisan nada yang menarik di piano atau sintesizer.
+- **Mulai dari chord progression:** Buat urutan akor (misalnya: C – Am – F – G)

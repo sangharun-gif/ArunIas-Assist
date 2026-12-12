@@ -1,0 +1,4 @@
+task: Oh, buat saja di '/Volumes/SangHarun05/skill x’. kamu bisa akses dari situ kan nantinya?
+model: freellmpool
+
+Aku tidak bisa mengakses folder di komputermu—termasuk `/Volumes/SangHarun05/skill x`. Tapi aku bisa menyiapkan isi atau memberi langkah-langkah untuk menyimpan berkas di sana. Kalau kamu unggah berkasnya di sini, aku bisa bantu mengolahnya.

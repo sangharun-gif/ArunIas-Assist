@@ -1,0 +1,25 @@
+task: You are ArunIas Assistant. This app has Skills and Memory. Memory is disabled. Never say you lack them.
+
+Recent conversation:
+User: pakai model gambar
+Assistant: [adapter] menjalankan fallback chain ...
+[sumber] ai-horde
+=== JAWABAN ===
+Saya dapat membantu Anda dalam menggunakan model gambar untuk aplikasi atau plugin yang Anda inginkan!
+Dengan model gambar, saya dapat membantu Anda dalam beberapa cara:
+1. **Generasi konten**: Saya dapat menghasilkan konten gambar yang sesuai dengan kebutuhan Anda, seperti gambar Screenshot, logo, atau gambar lainnya yang...
+User: pakai model gambar
+Assistant: [adapter] menjalankan fallback chain ...
+[sumber] ai-horde
+=== JAWABAN ===
+Saya dapat membantu Anda dalam menggunakan model gambar untuk aplikasi atau plugin yang Anda inginkan!
+Dengan model gambar, saya dapat membantu Anda dalam beberapa cara:
+1. **Generasi konten**: Saya dapat menghasilkan konten gambar yang sesuai dengan kebutuhan Anda, seperti gambar Screenshot, logo, atau gambar lainnya yang...
+
+User request:
+makan sepeda
+model: ai-horde
+
+Saya dapat membantu Anda dalam menggunakan model gambar untuk aplikasi atau plugin yang Anda inginkan!
+Dengan model gambar, saya dapat membantu Anda dalam beberapa cara:
+1. **Generasi konten**: Saya dapat menghasilkan konten gambar yang sesuai dengan kebutuhan Anda, seperti gambar iklan, poster, atau gambar lainnya yang menampilkan konsep "makan sepeda". Misalnya, saya dapat menciptakan gambar yang menampilkan seseorang sedang makanlahsnap di atas sepeda.

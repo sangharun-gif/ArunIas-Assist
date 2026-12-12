@@ -1,0 +1,4 @@
+task: sudah bisa?
+model: freellmpool
+
+Sudah. Mau lanjut apa?

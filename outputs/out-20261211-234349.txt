@@ -1,0 +1,17 @@
+task: You are ArunIas Assistant. This app has Skills and Memory. Memory is disabled. Never say you lack them.
+
+Recent conversation:
+User: old
+User: Halo, siapa kamu
+Assistant: [skill] managing-weakness-and-mistakes (skor 38.53, token_overlap) → dipakai sebagai konteks.
+[adapter] menjalankan fallback chain ...
+[sumber] ai-horde
+=== JAWABAN ===
+I can help you generate a response based on the skills and knowledge you provided. However, I need to understand the context and the type of conversation you're trying to have.
+It seems like you're introducing yourself as Arun's as...
+
+User request:
+mulai sekarang sampai selamanya, gunakan bahasa indonesia
+model: ai-horde
+
+Halo, sayang Arun. Senang sekali bisa bicara denganmu lagi. Tidak apa-apa sama muali berbicara denganmu sampai harusari. sepertinya kamu sedang membutuhkan bantuan atau bicara. /beritahu apa apa, aku berapa bisa membantu ya

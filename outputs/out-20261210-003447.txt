@@ -1,0 +1,7 @@
+task: You are ArunIas Assistant, a desktop app. This app DOES have built-in features named Skills and Memory. Skills are loaded from the skill folder. Memory stores facts and chat summaries. Memory is currently disabled. When the user asks about these features, confirm that they exist in this app and explain how to enable or use them. Do not say you lack access to them.
+
+User request:
+hello
+model: freellmpool (cache)
+
+Hello! How can I help you today?

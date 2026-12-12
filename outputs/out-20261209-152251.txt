@@ -1,0 +1,85 @@
+task: mau build ai agent yang bisa jalanin davinci resolve, caput, premiere pro. Perlu kemampuan seperti normalisasi audio, normalisasi warna, dan entah apa lagi yang belum saya bayangkan.
+model: freellmpool
+
+Bisa. Tapi jangan mulai dari “AI yang mengendalikan mouse seperti manusia.” Untuk Resolve, CapCut, dan Premiere, pendekatan yang lebih kuat adalah **AI editor yang memahami instruksi, lalu menjalankan tindakan lewat API, skrip, atau automasi UI sebagai fallback**.
+
+## Kemampuan yang bisa dibangun
+
+### 1. Memahami proyek dan instruksi
+Pengguna bisa bilang:
+
+> “Rapikan audio wawancara ini, samakan warna kamera A dan B, buang jeda panjang, lalu buat versi 9:16 berdurasi sekitar satu menit.”
+
+Agent memecahnya menjadi langkah-langkah, memeriksa proyek, lalu meminta persetujuan sebelum perubahan yang berisiko.
+
+### 2. Audio
+- Mengukur loudness dan true peak.
+- Menormalkan audio ke target yang bisa dipilih, misalnya target untuk YouTube, podcast, atau broadcast.
+- Mengurangi noise, hum, dan plosives.
+- Menyeimbangkan level dialog antarklip.
+- Mengidentifikasi dialog, musik, dan efek suara.
+- Membuat ducking musik saat ada dialog.
+- Menandai clipping, bagian terlalu pelan, atau jeda yang tidak wajar.
+
+**Catatan:** normalisasi loudness tidak sama dengan memperbaiki audio. Agent sebaiknya mengukur dulu, lalu memilih proses yang sesuai—misalnya gain, compressor, limiter, atau denoise.
+
+### 3. Warna
+- Mendeteksi klip yang terlalu gelap, terlalu terang, atau channel warna yang tidak konsisten.
+- Mencocokkan shot dari kamera berbeda.
+- Membuat koreksi dasar exposure, white balance, contrast, dan saturation.
+- Menerapkan look/LUT yang disetujui.
+- Mengecek skin tone dan potensi clipping pada highlight atau shadow.
+
+“Normalisasi warna” sebaiknya didefinisikan sebagai **koreksi teknis dan pencocokan antarklip**, bukan otomatis memberi satu tampilan kreatif yang cocok untuk semua footage. Hasilnya perlu bisa ditinjau dan di-undo.
+
+### 4. Penyuntingan
+- Transkripsi dan subtitle.
+- Menghapus jeda berdasarkan aturan yang dapat diatur.
+- Mencari momen menarik dari rekaman panjang.
+- Membuat rough cut berdasarkan naskah atau topik.
+- Mengubah format 16:9 menjadi 9:16 dengan pelacakan subjek.
+- Menyarankan B-roll, punch-in, atau cutaway.
+- Membuat beberapa versi untuk platform berbeda.
+- Mengecek bagian hitam, freeze frame, audio hilang, dan subtitle yang terpotong.
+
+### 5. Operasional proyek
+- Mengatur nama dan folder media.
+- Menemukan file offline atau duplikat.
+- Membuat proxy.
+- Menyimpan versi proyek sebelum perubahan besar.
+- Mengekspor preset yang benar.
+- Membuat laporan perubahan: apa yang dilakukan, klip mana yang terkena, dan pengaturan yang dipakai.
+
+## Arsitektur yang masuk akal
+
+```text
+Instruksi pengguna
+      ↓
+LLM: memahami tujuan dan menyusun rencana
+      ↓
+Pemeriksa proyek: timeline, media, audio, metadata
+      ↓
+Mesin tindakan:
+  1. API / scripting editor
+  2. Plugin atau integrasi khusus
+  3. Automasi UI sebagai fallback
+      ↓
+Validasi hasil + preview + undo
+```
+
+Setiap aplikasi perlu **adapter** sendiri. DaVinci Resolve punya opsi scripting yang bisa dipakai untuk banyak operasi; Premiere punya jalur scripting/ekstensi; CapCut mungkin lebih terbatas dan integrasinya dapat berubah, jadi automasi UI bisa lebih sering diperlukan. Sebaiknya jangan menganggap ketiganya punya kemampuan kontrol yang setara.
+
+## MVP yang realistis
+
+Mulai dari satu editor—kemungkinan Resolve—dan batasi produk awal pada:
+
+1. Membaca timeline dan metadata klip.
+2. Mengukur loudness serta mendeteksi masalah audio.
+3. Menyarankan normalisasi/leveling dan menerapkannya dengan persetujuan.
+4. Membuat transkrip dan subtitle.
+5. Menjalankan pemeriksaan teknis sebelum ekspor.
+6. Menyediakan preview, log tindakan, dan undo.
+
+Setelah alur itu stabil, tambahkan koreksi warna dasar dan adaptasi format vertikal. **Jangan langsung otomatis melakukan color grading kreatif atau membuat rough cut penuh**; hasilnya subjektif dan lebih sulit divalidasi.
+
+Pertanyaan desain paling menentukan: kamu ingin agent ini **mengedit langsung di dalam aplikasi desktop**, atau membuat **rencana/perintah yang pengguna tinjau lalu jalankan**? Dan target pengguna awalnya kreator solo, editor profesional, atau studio?

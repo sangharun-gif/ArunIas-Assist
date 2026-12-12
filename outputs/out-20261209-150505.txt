@@ -1,0 +1,4 @@
+task: unique streaming test prompt xyz 999
+model: freellmpool
+
+I’m not sure what you mean by “unique streaming test prompt xyz 999.” Are you testing the chat, or would you like me to do something with that phrase?

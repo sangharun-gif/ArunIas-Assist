@@ -1,0 +1,179 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-12-08T00:00:00Z",
+  "description": "Source registry for bulk training pipeline. Maps source documents to extracted topics and generated skills.",
+  "sources": [
+    {
+      "id": "sfia8",
+      "name": "SFIA 8 Framework",
+      "publisher": "SFIA Foundation",
+      "url": "https://sfia-online.org/en/sfia-8",
+      "type": "framework",
+      "domains": ["career", "skills", "competency", "roles", "levels"],
+      "skills_tagged": 548,
+      "fields_used": ["sfia_categories", "sfia_levels"],
+      "license": "Commercial - requires subscription",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "acm-cs2023",
+      "name": "ACM CS2023 Computer Science Curricula",
+      "publisher": "Association for Computing Machinery",
+      "url": "https://www.acm.org/education/curricula-recommendations",
+      "type": "curriculum",
+      "domains": ["education", "knowledge_areas", "bloom_taxonomy", "learning_outcomes"],
+      "skills_tagged": 548,
+      "fields_used": ["acm_knowledge_areas", "acm_bloom_level"],
+      "license": "CC BY 4.0",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "google-sre",
+      "name": "Google SRE Workbook & Practices",
+      "publisher": "Google",
+      "url": "https://sre.google/workbook/",
+      "type": "practice",
+      "domains": ["reliability", "incident_response", "error_budgets", "slo_sli", "postmortems", "capacity_planning"],
+      "skills_tagged": 3,
+      "fields_used": ["sre_practices"],
+      "license": "CC BY 4.0",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "incident-io",
+      "name": "Incident.io Incident Management Guide",
+      "publisher": "Incident.io",
+      "url": "https://incident.io/guides",
+      "type": "guide",
+      "domains": ["incident_response", "communication", "postmortems", "severity_levels"],
+      "skills_tagged": 1,
+      "fields_used": ["sre_practices"],
+      "license": "Proprietary - reference only",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "philosophy-to-it",
+      "name": "Dari filsafat ke IT (Meta AI)",
+      "publisher": "Meta AI",
+      "type": "generated_document",
+      "domains": ["philosophy", "logic", "mathematics", "physics", "linguistics", "cognitive_science", "social_science", "ethics", "cs_branches"],
+      "topics_extracted": 87,
+      "topics": [
+        "Ontologi", "Epistemologi", "Aksiologi",
+        "Logika Formal", "Logika Simbolik", "Aljabar Boolean", "Matematika Diskrit",
+        "Teori Bilangan", "Kriptografi", "Statistika", "Probabilitas", "Kalkulus", "Aljabar Linear",
+        "Teori Komputasi", "Mesin Turing", "Teori Informasi",
+        "Fisika Kuantum", "Kimia Material", "Semikonduktor", "Teknik Elektro", "Elektronika",
+        "Teknik Komputer", "Sibernetika",
+        "Filsafat Bahasa", "Linguistik", "NLP", "Ilmu Kognitif", "Psikologi Kognitif", "HCI", "Neurosains",
+        "Jaringan Saraf Tiruan", "Kecerdasan Buatan",
+        "Filsafat Sosial", "Sosiologi", "Ekonomi Digital", "Manajemen", "Hukum Siber", "Etika AI", "Desain UX",
+        "Ilmu Komputer", "Teknik Informatika", "Rekayasa Perangkat Lunak", "Sistem Informasi",
+        "Teknologi Informasi", "Jaringan Komputer", "Basis Data", "Keamanan Siber", "Ilmu Data"
+      ],
+      "source_file": "/Users/mac/Desktop/Dari filsafat ke IT.md",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "it-branches-detail",
+      "name": "Rincian cabang ilmu IT (Meta AI)",
+      "publisher": "Meta AI",
+      "type": "generated_document",
+      "domains": ["cs_branches", "career_paths", "specializations", "technologies"],
+      "topics_extracted": 87,
+      "topics": [
+        "Struktur Data", "Algoritma", "Teori Komputasi", "Arsitektur Komputer", "Sistem Operasi",
+        "Rekayasa Perangkat Lunak", "Testing", "Agile", "Version Control", "Pola Desain",
+        "Web Development", "Mobile Development",
+        "Ilmu Data", "Statistik", "Visualisasi Data", "SQL", "Python", "Storytelling Data", "A/B Testing",
+        "Machine Learning", "Deep Learning", "NLP", "Computer Vision", "Reinforcement Learning", "Prompt Engineering", "Etika AI",
+        "Basis Data", "NoSQL", "Data Warehouse", "Data Pipeline", "ETL", "PostgreSQL", "MongoDB", "Apache Spark",
+        "Jaringan Komputer", "TCP/IP", "Routing", "Switching", "5G", "Virtualisasi Jaringan",
+        "Cloud Computing", "DevOps", "AWS", "Google Cloud", "Azure", "Docker", "Kubernetes", "CI/CD", "IaC",
+        "Sistem Tertanam", "IoT", "Robotika", "Mikrokontroler", "Arduino", "Raspberry Pi", "Sensor", "Real Time",
+        "Keamanan Siber", "Kriptografi", "Ethical Hacking", "Penetration Testing", "Forensik Digital", "Manajemen Insiden",
+        "Sistem Informasi", "ERP", "Audit IT", "ITIL", "COBIT", "Manajemen Risiko",
+        "HCI", "UI/UX", "Riset Pengguna", "Wireframing", "Prototyping", "Usability Testing", "Aksesibilitas",
+        "Multimedia", "Game Development", "Grafis Komputer", "Animasi", "Audio Digital", "Unity", "Unreal Engine", "AR/VR"
+      ],
+      "source_file": "/Users/mac/Desktop/Rincian cabang ilmu IT.md",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": "fine-arts-to-av",
+      "name": "Dari seni murni ke audio video (Meta AI)",
+      "publisher": "Meta AI",
+      "type": "generated_document",
+      "domains": ["fine_arts", "design", "animation", "cinematography", "audio_engineering", "film", "multimedia"],
+      "topics_extracted": 88,
+      "topics": [
+        "Seni Lukis", "Seni Patung", "Seni Grafis", "Seni Gambar", "Seni Instalasi", "Performance Art",
+        "Estetika", "Sejarah Seni", "Nirmana", "Teori Warna", "Perspektif", "Anatomi", "Komposisi",
+        "Kriya", "Desain Grafis", "DKV", "Tipografi", "Ilustrasi", "Fotografi", "Desain Produk", "Desain Interior",
+        "Animasi 2D", "Animasi 3D", "Timing", "Squash and Stretch", "Anticipation", "Staging", "Storyboard",
+        "Character Design", "Rigging", "Motion Graphic", "Stop Motion", "Sinematografi", "Lighting Sinematik",
+        "Penulisan Naskah", "Penyutradaraan", "Editing Video", "Ritme", "Transisi", "Continuity", "Montase",
+        "Color Grading", "VFX", "Compositing", "Seni Pertunjukan", "Teater", "Tari", "Opera",
+        "Teori Musik", "Komposisi", "Aransemen", "Musikologi", "Akustik", "Sound Design", "Foley", "SFX",
+        "Audio Engineering", "Rekaman", "Mixing", "Mastering", "Mikrofon", "Equalizer", "Kompresor",
+        "Vokal", "Dubbing", "Film", "Broadcasting", "Televisi", "Live Production", "Jurnalisme Visual",
+        "Video Musik", "Iklan", "Dokumenter", "Multimedia Interaktif", "Game", "VR", "AR", "XR",
+        "Konten Digital", "Video Pendek", "Vlog", "Live Streaming"
+      ],
+      "source_file": "/Users/mac/Desktop/dari seni murni ke audio.md",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "skills_generated": [
+    {
+      "name": "sfia-career-mapping",
+      "description": "Map SFIA 8 skills to career pathways across IT disciplines",
+      "source_ids": ["sfia8", "acm-cs2023", "google-sre", "incident-io"],
+      "topics_covered": 28
+    },
+    {
+      "name": "acm-curriculum-navigator",
+      "description": "Navigate ACM CS2023 knowledge areas to learning resources and portfolio projects",
+      "source_ids": ["acm-cs2023", "sfia8", "google-sre"],
+      "topics_covered": 18
+    },
+    {
+      "name": "sre-incident-runbook",
+      "description": "Execute Google SRE incident response practices with severity classification and blameless postmortems",
+      "source_ids": ["google-sre", "sfia8", "acm-cs2023", "incident-io"],
+      "topics_covered": 12
+    }
+  ],
+  "gap_analysis": {
+    "total_topics_from_sources": 262,
+    "topics_with_existing_skills": 10,
+    "gaps_identified": 252,
+    "gap_categories": {
+      "foundational_cs": 45,
+      "infrastructure_cloud": 38,
+      "security": 22,
+      "data_ai": 31,
+      "software_engineering": 28,
+      "fine_arts_design": 19,
+      "audio_video": 24,
+      "human_factors": 15,
+      "governance_ethics": 12,
+      "emerging_tech": 18
+    },
+    "note": "Existing skills (548) are heavily weighted toward affiliate marketing, leadership, and strategy. Source documents cover full CS/IT foundations, fine arts→AV pipeline, and philosophy→IT lineage — most topics have no corresponding skill."
+  },
+  "tagging_stats": {
+    "skills_processed": 548,
+    "skills_updated": 548,
+    "skills_skipped": 0,
+    "skills_errors": 0,
+    "tag_fields_added": [
+      "sfia_categories",
+      "sfia_levels",
+      "acm_knowledge_areas",
+      "acm_bloom_level",
+      "sre_practices",
+      "sources"
+    ]
+  }
+}

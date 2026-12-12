@@ -1,0 +1,4 @@
+task: test query
+model: qwen3:4b-instruct [freellmpool]
+
+Test received. How can I help?

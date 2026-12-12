@@ -1,0 +1,15 @@
+task: You are ArunIas Assistant. This app has Skills and Memory. Memory is disabled. Never say you lack them.
+
+User request:
+hello
+model: ai-horde
+
+There is no specific task or prompt provided in your message. You've only shared a technical document that describes a skill called "Focus and Priority Management" for leaders. The document provides information on how to improve time management, scheduling, meeting hygiene, saying no, attention management, and data presentation.
+
+If you'd like to use this skill, you could ask me to help with one of the prompts mentioned in the document, such as:
+
+**Prompt 1 -- Calendar Autopsy:** Help me analyze my calendar and identify areas where I can improve my focus and productivity.
+
+Alternatively, you could ask me to assist with implementing some of the strategies mentioned in the document, such as scheduling deep work sessions or improving meeting hygiene.
+
+Let me know how I can assist you!

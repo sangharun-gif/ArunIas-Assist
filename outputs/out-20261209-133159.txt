@@ -1,0 +1,4 @@
+task: hello
+model: auto [ai-horde]
+
+Hello! How can I assist you today?

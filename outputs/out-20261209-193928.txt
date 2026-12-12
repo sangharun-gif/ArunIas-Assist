@@ -1,0 +1,6 @@
+task: menurut kamu mungkin ga ada sumber listrik abadi?
+model: freellmpool
+
+Kalau maksudnya listrik yang terus tersedia tanpa pernah perlu energi masuk atau sumber dayanya habis, kemungkinan besar tidak. Itu bertentangan dengan hukum kekekalan energi: listrik harus berasal dari energi lain, misalnya matahari, angin, air, bahan bakar, atau panas bumi. Sumber-sumber itu bisa sangat awet atau diperbarui, tapi bukan berarti energi listrik muncul begitu saja tanpa batas.
+
+Tapi kalau maksudnya pasokan listrik yang terasa “abadi” bagi manusia, itu cukup mungkin—misalnya gabungan matahari, angin, hidro, nuklir, dan penyimpanan energi yang dikelola dengan baik. Abadi dalam skala praktis, bukan benar-benar tak terbatas.

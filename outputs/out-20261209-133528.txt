@@ -1,0 +1,4 @@
+task: hello
+model: auto (cache)
+
+Hello! How can I assist you today?
