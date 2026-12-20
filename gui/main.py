@@ -1419,7 +1419,7 @@ class QueryMixin:
                 return done(False, "Gagal baca file: " + str(e))
             import re as _re
             new_line = '    --font: "' + font + '", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;'
-            new_text, n = _re.subn(r'    --font: .*?;', new_line, text, count=1)
+            new_text, n = _re.subn(r'^    --font: .*?;', new_line, text, count=1, flags=_re.MULTILINE)
             if n == 0:
                 return done(False, "Baris --font tidak ditemukan.")
             try:
@@ -1429,6 +1429,97 @@ class QueryMixin:
             return done(True, "Font diubah ke " + font + ". Restart app agar perubahan aktif.")
 
         add_regex(r"(?:ganti font|ubah font|ganti font chat|font chat)\s*(.*)", q, _re_change_font, re.IGNORECASE | re.S)
+
+        def _apply_css_var(varname, value):
+            varname = varname.strip()
+            if not varname.startswith("--"):
+                varname = "--" + varname
+            path = STANDALONE_DIR / "gui" / "main.py"
+            try:
+                text = path.read_text(encoding="utf-8")
+            except Exception as e:
+                return done(False, "Gagal baca file: " + str(e))
+            import re as _re
+            pattern = r'^    ' + _re.escape(varname) + r': .*?;'
+            new_line = '    ' + varname + ': ' + value + ';'
+            new_text, n = _re.subn(pattern, new_line, text, count=1, flags=_re.MULTILINE)
+            if n == 0:
+                return done(False, "Variabel " + varname + " tidak ditemukan.")
+            try:
+                path.write_text(new_text, encoding="utf-8")
+            except Exception as e:
+                return done(False, "Gagal tulis file: " + str(e))
+            return done(True, varname + " diubah ke " + value + ". Restart app agar perubahan aktif.")
+
+        def _re_change_var(m):
+            parts = (m.group(1) or "").strip().split(None, 1)
+            if len(parts) < 2:
+                global pending_prompt
+                def resolver(answer):
+                    a = answer.strip().split(None, 1)
+                    if len(a) < 2:
+                        return done(False, "Format: ubah <var> <value>. Contoh: ubah --accent #ff0000")
+                    return _apply_css_var(a[0], a[1])
+                pending_prompt = {"resolver": resolver}
+                return done(True, "Format: ubah <var> <value>. Contoh: ubah --accent #ff0000")
+            return _apply_css_var(parts[0], parts[1])
+
+        add_regex(r"(?:ubah var|ganti var|ubah css|ganti css|ubah tampilan var)\s*(.*)", q, _re_change_var, re.IGNORECASE | re.S)
+
+        def _re_generic_edit(m):
+            s = (m.group(1) or "").strip()
+            import re as _re
+            mm = _re.search(r'"([^"]+)"\s*(?:jadi|dengan|to|->|=>)\s*"([^"]+)"(?:\s+(?:di|in|file)\s+(.+))?', s, _re.S)
+            if not mm:
+                return done(False, 'Format: ganti "teks lama" jadi "teks baru" (di path). Contoh: ganti "--bg: #0b0f19;" jadi "--bg: #111;" di gui/main.py')
+            old, new = mm.group(1), mm.group(2)
+            rel = (mm.group(3) or "gui/main.py").strip().strip('"').strip("'")
+            path = STANDALONE_DIR / rel
+            try:
+                text = path.read_text(encoding="utf-8")
+            except Exception as e:
+                return done(False, "Gagal baca file: " + str(e))
+            if old not in text:
+                return done(False, "Teks lama tidak ditemukan di " + rel)
+            new_text = text.replace(old, new, 1)
+            try:
+                path.write_text(new_text, encoding="utf-8")
+            except Exception as e:
+                return done(False, "Gagal tulis file: " + str(e))
+            return done(True, "Diedit di " + rel + ". Restart app agar perubahan aktif.")
+
+        add_regex(r'(?:ganti|ubah|edit|replace)\s+(.*["\x27].+["\x27].*)', q, _re_generic_edit, re.IGNORECASE | re.S)
+
+        def _apply_soft_theme():
+            path = STANDALONE_DIR / "gui" / "main.py"
+            try:
+                text = path.read_text(encoding="utf-8")
+            except Exception as e:
+                return done(False, "Gagal baca file: " + str(e))
+            import re as _re
+            changes = {
+                "--bg": "#1e2333",
+                "--bg-soft": "#262c3e",
+                "--panel": "#2f364d",
+                "--panel-2": "#373f5a",
+                "--border": "#454e6b",
+                "--text": "#f2f5fb",
+                "--muted": "#b0bad4",
+                "--accent": "#7dd3c0",
+                "--accent-dim": "rgba(125, 211, 192, 0.18)",
+                "--radius": "20px",
+            }
+            for var, val in changes.items():
+                pattern = r'^    ' + _re.escape(var) + r': .*?;'
+                new_line = '    ' + var + ': ' + val + ';'
+                text, n = _re.subn(pattern, new_line, text, count=1, flags=_re.MULTILINE)
+            try:
+                path.write_text(text, encoding="utf-8")
+            except Exception as e:
+                return done(False, "Gagal tulis file: " + str(e))
+            return done(True, "Tema soft diterapkan. Restart app agar perubahan aktif.")
+
+        add_regex(r"(?:ubah tampilan soft|tampilan soft|soft ui|tampilan lembut|ui lembut|soft theme)", q, lambda m: _apply_soft_theme(), re.IGNORECASE)
 
         # ---- Resolve (natural language) ----
         def _resolve_list_timelines():
@@ -1799,7 +1890,8 @@ class QueryMixin:
                 prefix += skill_text + "\n\n"
         mem_on = bool(cfg.get("memory_enabled"))
         prefix += "You are AI Agent Kolaborasi. This app has Skills and Memory. Memory is " + ("enabled" if mem_on else "disabled") + ". Never say you lack them.\n\n"
-        prefix += "When the user asks to change this app's UI or features, edit its source directly (gui/main.py for UI/CSS, main.py for engine) using write_file/str_replace, then tell the user to restart the app. Do not only suggest. You CAN and MUST edit files yourself; never say you cannot.\n\n"
+        prefix += "When the user asks to change this app's UI or features, edit its source directly (gui/main.py for UI/CSS, main.py for engine) using str_replace(path,old,new). Never use write_file to overwrite an existing source file. If str_replace fails, report the error honestly. Do not only suggest. You CAN and MUST edit files yourself; never say you cannot.\n\n"
+        prefix += "Never claim a change succeeded unless the tool returned success. Report tool results honestly.\n\n"
         fa = bool(cfg.get("full_access"))
         if fa:
             prefix += "Full access is ON. Do not refuse commands. Execute them and report results honestly. If you cannot execute, state the honest technical reason.\n\n"
