@@ -15,17 +15,10 @@ import shutil
 import signal
 import subprocess
 import sys
-COMMON_DIR = os.environ.get("COMMON_DIR")
-if not COMMON_DIR:
-    _sibling = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "AI-Agent-Kolaborasi-common")
-    if os.path.isdir(_sibling):
-        COMMON_DIR = _sibling
-if COMMON_DIR and os.path.isdir(COMMON_DIR) and COMMON_DIR not in sys.path:
-    sys.path.insert(0, COMMON_DIR)
-# Vendored shared_tools live next to this file; make them importable as a fallback.
-_GUI_DIR = os.path.dirname(os.path.abspath(__file__))
-if _GUI_DIR not in sys.path:
-    sys.path.insert(0, _GUI_DIR)
+# Repo root holds the shared_tools package used by both engine and GUI.
+_ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _ROOT_DIR not in sys.path:
+    sys.path.insert(0, _ROOT_DIR)
 import shared_tools
 import threading
 import time
@@ -1306,7 +1299,6 @@ class QueryMixin:
                 return result
 
         return None
-        return None
 
     def _extract_standalone_answer(self, text: str) -> str:
         """Ambil jawaban saja dari output standalone CLI, tanpa baris log."""
@@ -1340,7 +1332,6 @@ class QueryMixin:
             return text_result
 
         self.cancelled = False
-        mode = options.get("mode", "chat")
         original_query = query
 
         cached = self.get_cached_answer(query, mode)

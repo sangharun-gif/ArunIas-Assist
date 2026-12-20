@@ -30,9 +30,6 @@ import time
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR = os.path.join(BASE_DIR, "src")
 sys.path.insert(0, SRC_DIR)
-COMMON_DIR = os.environ.get("COMMON_DIR", os.path.join(os.path.dirname(BASE_DIR), "AI-Agent-Kolaborasi-common"))
-if COMMON_DIR and os.path.isdir(COMMON_DIR) and COMMON_DIR not in sys.path:
-    sys.path.insert(0, COMMON_DIR)
 
 from ai_agent_kolaborasi.core import adapters, cache, skills as smod
 import shared_tools

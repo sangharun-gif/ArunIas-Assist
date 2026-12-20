@@ -1,8 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-CLI="/Volumes/SangHarun05/drawthings/draw-things-cli"
-MODELS_DIR="/Volumes/SangHarun05/drawthings/models"
+DRAW_THINGS_DIR="${DRAW_THINGS_DIR:-/Volumes/SangHarun05/drawthings}"
+CLI="$DRAW_THINGS_DIR/draw-things-cli"
+MODELS_DIR="${DRAW_THINGS_MODELS_DIR:-$DRAW_THINGS_DIR/models}"
 
 export DRAWTHINGS_MODELS_DIR="$MODELS_DIR"
 
