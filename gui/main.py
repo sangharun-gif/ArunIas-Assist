@@ -7042,31 +7042,16 @@ HTML = r"""
     overflow-y: auto;
     min-height: 0;
   }
-  .nav {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .nav button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .nav-select {
+    width: 100%;
     padding: 8px 10px;
     border-radius: 10px;
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--muted);
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
     font-size: 13px;
     cursor: pointer;
-    transition: all 0.15s ease;
   }
-  .nav button:hover { color: var(--text); background: var(--panel); }
-  .nav button.active {
-    color: var(--text);
-    background: var(--accent-dim);
-    border-color: rgba(45,212,191,0.35);
-  }
-  .nav .icon { width: 16px; text-align: center; }
   .section-title {
     font-size: 11px;
     text-transform: uppercase;
@@ -7300,22 +7285,22 @@ HTML = r"""
   <div class="main">
     <aside class="sidebar">
       <div class="section-title">Navigate</div>
-      <nav class="nav">
-        <button class="active" data-tab="chat"><span class="icon">💬</span>Chat</button>
-        <button data-tab="skills"><span class="icon">🧠</span>Skills</button>
-        <button data-tab="models"><span class="icon">⚙️</span>Models</button>
-        <button data-tab="history"><span class="icon">📜</span>History</button>
-        <button data-tab="sessions"><span class="icon">🗂️</span>Sessions</button>
-        <button data-tab="images"><span class="icon">🖼️</span>Images</button>
-        <button data-tab="browser"><span class="icon">🌐</span>Browser</button>
-        <button data-tab="mcp"><span class="icon">🔌</span>MCP</button>
-        <button data-tab="perchance"><span class="icon">✨</span>Perchance</button>
-        <button data-tab="files"><span class="icon">📁</span>Files</button>
-        <button data-tab="git"><span class="icon">🌿</span>Git</button>
-        <button data-tab="db"><span class="icon">🗄️</span>DB</button>
-        <button data-tab="reminders"><span class="icon">⏰</span>Reminders</button>
-        <button data-tab="computer"><span class="icon">🖥️</span>Computer</button>
-      </nav>
+      <select id="nav-select" class="nav-select">
+        <option value="chat">💬 Chat</option>
+        <option value="skills">🧠 Skills</option>
+        <option value="models">⚙️ Models</option>
+        <option value="history">📜 History</option>
+        <option value="sessions">🗂️ Sessions</option>
+        <option value="images">🖼️ Images</option>
+        <option value="browser">🌐 Browser</option>
+        <option value="mcp">🔌 MCP</option>
+        <option value="perchance">✨ Perchance</option>
+        <option value="files">📁 Files</option>
+        <option value="git">🌿 Git</option>
+        <option value="db">🗄️ DB</option>
+        <option value="reminders">⏰ Reminders</option>
+        <option value="computer">🖥️ Computer</option>
+      </select>
 
       <div class="section-title">Chat commands</div>
       <div class="card" style="padding:10px 12px;">
@@ -7594,7 +7579,8 @@ HTML = r"""
 
   function switchTab(tabId) {
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
-    document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    const navSelect = document.getElementById('nav-select');
+    if (navSelect) navSelect.value = tabId;
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
     if (tabId === 'skills') listSkills();
     if (tabId === 'models') { loadModelConfig(); }
@@ -7616,9 +7602,11 @@ HTML = r"""
     promptInput.style.height = Math.min(promptInput.scrollHeight, 140) + 'px';
   }
 
-  document.querySelectorAll('.tab, .nav button').forEach(el => {
+  document.querySelectorAll('.tab').forEach(el => {
     el.addEventListener('click', () => switchTab(el.dataset.tab));
   });
+  const navSelect = document.getElementById('nav-select');
+  if (navSelect) navSelect.addEventListener('change', () => switchTab(navSelect.value));
 
   let currentRunId = null;
   window.currentRunId = currentRunId;
