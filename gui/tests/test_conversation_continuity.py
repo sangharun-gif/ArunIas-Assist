@@ -56,7 +56,7 @@ def test_conversation_context_sends_only_last_turns():
     api = main.Api()
     ctx = api._conversation_context("chat")
     assert "turn 9" in ctx
-    assert "turn 5" not in ctx
+    assert "turn 1" not in ctx
 
 
 def test_run_query_records_turns():

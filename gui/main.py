@@ -575,6 +575,7 @@ class QueryMixin:
         "cek resolve / check resolve - cek koneksi MCP DaVinci Resolve\n"
         "cek project / check project - cek proyek yang terbuka di DaVinci Resolve\n"
         "ringkas percakapan / compress conversation - summarize and shrink context\n"
+        "lihat konteks / preview context - show the conversation context that will be sent\n"
         "buat agents / create agents - create a starter AGENTS.md\n"
         "mode plan / plan mode / rencana - switch agent to read-only plan mode\n"
         "mode build / build mode / bangun - switch agent back to build mode\n"
@@ -963,6 +964,14 @@ class QueryMixin:
             return done(r.get("success", False), r.get("output") or r.get("message", "Failed"))
 
         add_regex(r"(?:ringkas percakapan|compress conversation|ringkas konteks|compress context)\b", q, _re_compress, re.IGNORECASE)
+
+        def _re_preview_context(m):
+            ctx = self._conversation_context("chat")
+            if not ctx:
+                return done(True, "Konteks kosong (belum ada turn/ringkasan).")
+            return done(True, "Konteks yang akan dikirim:\n" + ctx)
+
+        add_regex(r"(?:lihat konteks|preview context|konteks percakapan|conversation context|cek konteks)\b", q, _re_preview_context, re.IGNORECASE)
 
         def _re_git_status(m):
             path = (m.group(1) or ".").strip().strip('"') or "."
@@ -4846,7 +4855,7 @@ class ConversationMixin:
         _save_conversation_summary("")
         return {"success": True}
 
-    def _auto_compress_if_needed(self, threshold: int = 40) -> None:
+    def _auto_compress_if_needed(self, threshold: int = 20) -> None:
         try:
             if not self._load_config().get("auto_compress_enabled", True):
                 return
@@ -4862,17 +4871,17 @@ class ConversationMixin:
             return {"success": False, "message": "No conversation to compress"}
         text = "\n".join(f"{t.get('role','?')}: {t.get('content','')}" for t in conversation_turns)
         messages = [
-            {"role": "system", "content": "Summarize the conversation into a short paragraph. Keep key facts, decisions, and open tasks."},
-            {"role": "user", "content": text[:8000]},
+            {"role": "system", "content": "Summarize the conversation into a concise but complete paragraph. Keep key facts, decisions, open tasks, user preferences, and any code or file paths mentioned. Do not drop important details."},
+            {"role": "user", "content": text[:12000]},
         ]
         summary = None
         try:
-            summary = self._local_chat(messages, max_tokens=300, temperature=0.2)
+            summary = self._local_chat(messages, max_tokens=500, temperature=0.2)
         except Exception:
             summary = None
         if not summary:
             try:
-                summary = self._ask_pool(messages, max_tokens=300, temperature=0.2)
+                summary = self._ask_pool(messages, max_tokens=500, temperature=0.2)
             except Exception:
                 summary = None
         if not summary:
@@ -5041,9 +5050,9 @@ class ConversationMixin:
     def sessions(self) -> Dict[str, Any]:
         return self.list_sessions()
 
-    MAX_CONTEXT_TURNS = 4
-    MAX_CONTEXT_CHARS = 1200
-    MAX_TURN_CHARS = 400
+    MAX_CONTEXT_TURNS = 8
+    MAX_CONTEXT_CHARS = 4000
+    MAX_TURN_CHARS = 1000
 
     def _conversation_context(self, mode: str = "chat") -> str:
         global conversation_summary
