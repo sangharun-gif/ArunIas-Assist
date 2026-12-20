@@ -649,7 +649,7 @@ class QueryMixin:
         def _cmd_help():
             return done(True, self.TEXT_COMMAND_HELP)
 
-        @register_exact("status", "cek status", "kondisi", "status aplikasi", "app status")
+        @register_exact("status", "cek status", "kondisi", "status aplikasi", "app status", "kondisi app", "kondisi aplikasi", "gimana status")
         def _cmd_status():
             r = self.get_status()
             return done(True, r.get("output", ""))
@@ -713,12 +713,12 @@ class QueryMixin:
             r = self.stop_proxy()
             return done(r.get("success", False), r.get("message", ""))
 
-        @register_exact("pindai model", "pindai models", "scan model", "scan models")
+        @register_exact("pindai model", "pindai models", "scan model", "scan models", "scan", "pindai", "refresh model")
         def _cmd_scan_models():
             r = self.scan_models()
             return done(r.get("success", False), r.get("output") or r.get("message", ""))
 
-        @register_exact("daftar skill", "list skills", "lihat skill", "skills")
+        @register_exact("daftar skill", "list skills", "lihat skill", "skills", "skill apa saja", "ada skill apa")
         def _cmd_skills():
             r = self.get_skills()
             return done(r.get("success", False), r.get("output") or r.get("message", ""), tab="skills")
@@ -768,12 +768,12 @@ class QueryMixin:
         def _cmd_save_session():
             return done(True, "Saving session...", action="save_session")
 
-        @register_exact("sesi baru", "new session", "mulai baru", "chat baru")
+        @register_exact("sesi baru", "new session", "mulai baru", "chat baru", "buat sesi baru", "sesi baru dong")
         def _cmd_new_session():
             r = self.create_session(None)
             return done(True, r.get("message", "New session started."), action="new_session", id=r.get("id"), name=r.get("name"))
 
-        @register_exact("sesi saat ini", "current session", "sesi aktif", "session saat ini")
+        @register_exact("sesi saat ini", "current session", "sesi aktif", "session saat ini", "sesi yang aktif")
         def _cmd_current_session():
             r = self.current_session()
             if not r.get("success"):
@@ -800,17 +800,17 @@ class QueryMixin:
             self.set_local_tasks(False)
             return done(True, "Local model disabled for small jobs.")
 
-        @register_exact("aktifkan memori", "enable memory", "nyalakan memori")
+        @register_exact("aktifkan memori", "enable memory", "nyalakan memori", "hidupkan memori", "pakai memori")
         def _cmd_enable_memory():
             self.set_memory_enabled(True)
             return done(True, "Memory enabled.")
 
-        @register_exact("matikan memori", "disable memory")
+        @register_exact("matikan memori", "disable memory", "matiin memori")
         def _cmd_disable_memory():
             self.set_memory_enabled(False)
             return done(True, "Memory disabled.")
 
-        @register_exact("daftar memori", "list memory", "lihat memori")
+        @register_exact("daftar memori", "list memory", "lihat memori", "memori apa saja")
         def _cmd_list_memory():
             r = self.list_memory_facts()
             facts = r.get("facts", [])
@@ -822,12 +822,12 @@ class QueryMixin:
             r = self.clear_memory()
             return done(r.get("success", False), r.get("message", "Failed"))
 
-        @register_exact("cache", "lihat cache", "daftar cache", "show cache")
+        @register_exact("cache", "lihat cache", "daftar cache", "show cache", "cek cache", "isi cache")
         def _cmd_list_cache():
             r = self.list_cache()
             return done(True, r.get("output", ""))
 
-        @register_exact("hapus cache", "kosongkan cache", "clear cache")
+        @register_exact("hapus cache", "kosongkan cache", "clear cache", "bersihkan cache")
         def _cmd_clear_cache():
             r = self.clear_cache()
             return done(r.get("success", False), r.get("message", "Failed"))
@@ -921,7 +921,7 @@ class QueryMixin:
             r = self.generate_image(m.group(1))
             return done(r.get("success", False), r.get("output") or r.get("message", "Failed"), image_path=r.get("path"))
 
-        add_regex(r"(?:buat gambar|bikin gambar|generate image|make image|create image)\s+(.+)", q, _re_generate_image, re.IGNORECASE | re.S)
+        add_regex(r"(?:buat gambar|bikin gambar|generate image|make image|create image|gambarin|gambar kan|tolong buatkan gambar|buatkan gambar|buat gambar dong)\s+(.+)", q, _re_generate_image, re.IGNORECASE | re.S)
 
         def _re_describe_image(m):
             target = (m.group(1) or "").strip()
@@ -945,7 +945,7 @@ class QueryMixin:
             out = f"{r.get('path', '')} ({len(lines)} items)\n" + "\n".join(lines)
             return done(True, out)
 
-        add_regex(r"(?:daftar file|list files|lihat folder)\s+(.+)", q, _re_list_files, re.IGNORECASE)
+        add_regex(r"(?:daftar file|list files|lihat folder|tampilkan file|lihat file|apa isi folder)\s+(.+)", q, _re_list_files, re.IGNORECASE)
 
         def _re_open_file(m):
             r = self.open_file(m.group(1).strip().strip('"'))
@@ -997,7 +997,7 @@ class QueryMixin:
             r = self.git_status(path)
             return done(r.get("success", False), r.get("output") or r.get("message", "Failed"))
 
-        add_regex(r"(?:git status|status git)\s*(.*)", q, _re_git_status, re.IGNORECASE)
+        add_regex(r"(?:git status|status git|cek git|status repositori|cek repositori)\s*(.*)", q, _re_git_status, re.IGNORECASE)
 
         def _re_git_diff(m):
             path = (m.group(1) or ".").strip().strip('"') or "."
@@ -1153,7 +1153,7 @@ class QueryMixin:
             r = self.browser_screenshot(url)
             return done(r.get("success", False), r.get("message", "Failed"), path=r.get("path"))
 
-        add_regex(r"(?:screenshot|ambil screenshot|capture page)\s+(.+)", q, _re_browser_screenshot, re.IGNORECASE)
+        add_regex(r"(?:screenshot|ambil screenshot|capture page|screenshot halaman|screenshot browser)\s+(.+)", q, _re_browser_screenshot, re.IGNORECASE)
 
         def _re_browser_check(m):
             url = (m.group(1) or "").strip().strip('"')
@@ -1162,7 +1162,7 @@ class QueryMixin:
                 return done(False, r.get("message", "Failed"))
             return done(True, f"{r.get('title','')}\n{r.get('text','')[:1000]}", url=r.get("url"), status=r.get("status"))
 
-        add_regex(r"(?:cek halaman|check page|browser check|baca halaman)\s+(.+)", q, _re_browser_check, re.IGNORECASE)
+        add_regex(r"(?:cek halaman|check page|browser check|baca halaman|buka halaman|lihat halaman|cek website|baca website)\s+(.+)", q, _re_browser_check, re.IGNORECASE)
 
         # ---- MCP ----
         def _re_mcp_status(m):
