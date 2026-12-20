@@ -280,6 +280,7 @@ def _save_conversation_summary(summary: str) -> None:
 query_history: List[Dict[str, Any]] = []
 conversation_turns: List[Dict[str, str]] = _load_conversation()
 conversation_summary: str = _load_conversation_summary()
+pending_prompt: Optional[Dict[str, Any]] = None
 
 
 class StatusMixin:
@@ -576,6 +577,20 @@ class QueryMixin:
         "cek project / check project - cek proyek yang terbuka di DaVinci Resolve\n"
         "ringkas percakapan / compress conversation - summarize and shrink context\n"
         "lihat konteks / preview context - show the conversation context that will be sent\n"
+        "mcp status [nama] - status server MCP\n"
+        "mcp tools <server> - daftar tools MCP\n"
+        "mcp call <server> <tool> [json args] - panggil tool MCP\n"
+        "db tables <path> - daftar tabel database\n"
+        "db query <path> <sql> - jalankan query SQL\n"
+        "reminder tambah <teks> [pada <waktu>] - tambah pengingat\n"
+        "reminder daftar - daftar pengingat\n"
+        "reminder hapus <id> - hapus pengingat\n"
+        "reminder due - pengingat jatuh tempo\n"
+        "computer screenshot [path] - screenshot layar\n"
+        "computer click <x> <y> - klik posisi\n"
+        "computer ketik <teks> - ketik teks\n"
+        "computer tombol <key> - tekan tombol\n"
+        "perchance screenshot [path] - screenshot jendela Perchance\n"
         "buat agents / create agents - create a starter AGENTS.md\n"
         "mode plan / plan mode / rencana - switch agent to read-only plan mode\n"
         "mode build / build mode / bangun - switch agent back to build mode\n"
@@ -1145,6 +1160,222 @@ class QueryMixin:
 
         add_regex(r"(?:cek halaman|check page|browser check|baca halaman)\s+(.+)", q, _re_browser_check, re.IGNORECASE)
 
+        # ---- MCP ----
+        def _re_mcp_status(m):
+            name = (m.group(1) or "").strip()
+            r = self.mcp_status(name)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "MCP gagal")
+            data = r if isinstance(r, dict) else {}
+            lines = []
+            servers = data.get("servers") if isinstance(data, dict) else None
+            if isinstance(servers, list):
+                for s in servers:
+                    lines.append(str(s.get("name", "?")) + ": " + ("on" if s.get("running") else "off") + " tools=" + str(s.get("tools", 0)))
+            if not lines:
+                lines.append(str(data))
+            return done(True, "\n".join(lines))
+
+        add_regex(r"(?:mcp status|status mcp|cek mcp)\s*(.*)", q, _re_mcp_status, re.IGNORECASE)
+
+        def _re_mcp_tools(m):
+            server = (m.group(1) or "").strip()
+            if not server:
+                global pending_prompt
+                def resolver(answer):
+                    return self.mcp_list_tools(answer.strip())
+                pending_prompt = {"resolver": resolver}
+                return done(True, "Server MCP mana? (mis. resolve, fetch)\nOpsional: ketik nama server.")
+            r = self.mcp_list_tools(server)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "MCP gagal")
+            tools = []
+            if isinstance(r, dict):
+                for t in (r.get("tools") or r.get("result", {}).get("tools", []) or []):
+                    tools.append(str(t.get("name", t) if isinstance(t, dict) else t))
+            if not tools:
+                tools = [str(r)]
+            return done(True, "Tools: " + ", ".join(tools[:40]))
+
+        add_regex(r"(?:mcp tools|mcp daftar|daftar mcp tools|tools mcp)\s*(.*)", q, _re_mcp_tools, re.IGNORECASE)
+
+        def _re_mcp_call(m):
+            arg = (m.group(1) or "").strip()
+            parts = arg.split(None, 2)
+            if len(parts) < 2:
+                return done(False, "Format: mcp call <server> <tool> [json args]. Contoh: mcp call resolve resolve_doctor")
+            server, tool = parts[0], parts[1]
+            args = {}
+            if len(parts) == 3:
+                try:
+                    args = json.loads(parts[2])
+                except Exception:
+                    return done(False, "Args harus JSON valid. Contoh: {\"key\": \"val\"}")
+            r = self.mcp_call_tool(server, tool, args)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "MCP gagal")
+            out = r.get("output") if isinstance(r, dict) else None
+            if out is None:
+                out = json.dumps(r, ensure_ascii=False)[:4000]
+            return done(True, str(out))
+
+        add_regex(r"(?:mcp call|panggil mcp|jalankan mcp)\s+(.+)", q, _re_mcp_call, re.IGNORECASE | re.S)
+
+        # ---- DB ----
+        def _re_db_tables(m):
+            path = (m.group(1) or "").strip().strip('"')
+            if not path:
+                global pending_prompt
+                def resolver(answer):
+                    return self.db_tables(answer.strip().strip('"'))
+                pending_prompt = {"resolver": resolver}
+                return done(True, "Path database (file .db/.sqlite)?")
+            r = self.db_tables(path)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "DB gagal")
+            tables = r.get("tables") if isinstance(r, dict) else None
+            if tables is None:
+                tables = r
+            return done(True, "Tables: " + ", ".join(str(t) for t in (tables or [])))
+
+        add_regex(r"(?:db tables|tabel db|daftar tabel)\s*(.*)", q, _re_db_tables, re.IGNORECASE)
+
+        def _re_db_query(m):
+            arg = (m.group(1) or "").strip()
+            parts = arg.split(None, 1)
+            if len(parts) < 2:
+                return done(False, "Format: db query <path> <sql>. Contoh: db query data.db SELECT * FROM users")
+            path, sql = parts[0].strip('"'), parts[1].strip()
+            r = self.db_query(path, sql)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "DB gagal")
+            rows = r.get("rows") if isinstance(r, dict) else None
+            if rows is None:
+                rows = r
+            text = json.dumps(rows, ensure_ascii=False)[:4000]
+            return done(True, text)
+
+        add_regex(r"(?:db query|query db|sql)\s+(.+)", q, _re_db_query, re.IGNORECASE | re.S)
+
+        # ---- Reminders ----
+        def _re_reminder_add(m):
+            arg = (m.group(1) or "").strip()
+            # split text and optional when by ' pada ' or ' at '
+            text = arg
+            when = ""
+            for sep in (" pada ", " at ", " when "):
+                if sep in arg.lower():
+                    idx = arg.lower().find(sep)
+                    text = arg[:idx].strip()
+                    when = arg[idx + len(sep):].strip()
+                    break
+            if not text:
+                global pending_prompt
+                def resolver(answer):
+                    return self.reminder_add(answer.strip(), "")
+                pending_prompt = {"resolver": resolver}
+                return done(True, "Teks pengingat?")
+            r = self.reminder_add(text, when)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "Gagal")
+            return done(True, r.get("message") or "Pengingat ditambahkan.")
+
+        add_regex(r"(?:reminder tambah|tambah reminder|reminder add|add reminder)\s*(.*)", q, _re_reminder_add, re.IGNORECASE | re.S)
+
+        def _re_reminder_list(m):
+            r = self.reminder_list()
+            items = r.get("reminders") if isinstance(r, dict) else None
+            if not items:
+                return done(True, "Tidak ada pengingat.")
+            lines = [str(i.get("id", "?")) + ": " + str(i.get("text", "")) + (" (" + str(i.get("when", "")) + ")" if i.get("when") else "") for i in items]
+            return done(True, "\n".join(lines))
+
+        add_regex(r"(?:reminder daftar|daftar reminder|reminder list|list reminder)\b", q, _re_reminder_list, re.IGNORECASE)
+
+        def _re_reminder_remove(m):
+            rid = (m.group(1) or "").strip()
+            if not rid:
+                return done(False, "Format: reminder hapus <id>")
+            r = self.reminder_remove(rid)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "Gagal")
+            return done(True, r.get("message") or "Pengingat dihapus.")
+
+        add_regex(r"(?:reminder hapus|hapus reminder|reminder remove|remove reminder)\s+(.+)", q, _re_reminder_remove, re.IGNORECASE)
+
+        def _re_reminder_due(m):
+            r = self.reminder_due()
+            items = r.get("due") if isinstance(r, dict) else None
+            if not items:
+                return done(True, "Tidak ada pengingat jatuh tempo.")
+            lines = [str(i.get("id", "?")) + ": " + str(i.get("text", "")) for i in items]
+            return done(True, "\n".join(lines))
+
+        add_regex(r"(?:reminder due|pengingat jatuh tempo|reminder jatuh tempo)\b", q, _re_reminder_due, re.IGNORECASE)
+
+        # ---- Computer ----
+        def _re_computer_screenshot(m):
+            path = (m.group(1) or "").strip().strip('"')
+            r = self.computer_screenshot(path)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "Gagal")
+            return done(True, r.get("message") or r.get("path") or "Screenshot diambil.")
+
+        add_regex(r"(?:computer screenshot|screenshot komputer|ambil screenshot komputer)\s*(.*)", q, _re_computer_screenshot, re.IGNORECASE)
+
+        def _re_computer_click(m):
+            arg = (m.group(1) or "").strip()
+            parts = arg.split()
+            if len(parts) < 2:
+                return done(False, "Format: computer click <x> <y>")
+            try:
+                x, y = int(parts[0]), int(parts[1])
+            except ValueError:
+                return done(False, "x dan y harus angka.")
+            r = self.computer_click(x, y)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "Gagal")
+            return done(True, r.get("message") or "Klik dilakukan.")
+
+        add_regex(r"(?:computer click|klik komputer)\s+(.+)", q, _re_computer_click, re.IGNORECASE)
+
+        def _re_computer_type(m):
+            text = (m.group(1) or "").strip()
+            if not text:
+                global pending_prompt
+                def resolver(answer):
+                    return self.computer_type(answer)
+                pending_prompt = {"resolver": resolver}
+                return done(True, "Teks yang akan diketik?")
+            r = self.computer_type(text)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "Gagal")
+            return done(True, r.get("message") or "Teks diketik.")
+
+        add_regex(r"(?:computer ketik|computer type|ketik komputer)\s*(.*)", q, _re_computer_type, re.IGNORECASE | re.S)
+
+        def _re_computer_key(m):
+            key = (m.group(1) or "").strip()
+            if not key:
+                return done(False, "Format: computer key <key>. Contoh: computer key enter")
+            r = self.computer_key(key)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "Gagal")
+            return done(True, r.get("message") or "Tombol ditekan.")
+
+        add_regex(r"(?:computer tombol|computer key|tombol komputer)\s+(.+)", q, _re_computer_key, re.IGNORECASE)
+
+        # ---- Perchance ----
+        def _re_perchance_screenshot(m):
+            path = (m.group(1) or "").strip().strip('"')
+            r = self.capture_window_screenshot("Perchance", path)
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "Gagal")
+            return done(True, r.get("path") or r.get("message") or "Screenshot diambil.")
+
+        add_regex(r"(?:perchance screenshot|screenshot perchance)\s*(.*)", q, _re_perchance_screenshot, re.IGNORECASE)
+
+
         def _re_get_project(m):
             r = self.get_project()
             return done(r.get("success", False), r.get("path") or "No project set")
@@ -1326,7 +1557,22 @@ class QueryMixin:
         if self.is_processing:
             return {"success": False, "message": "Already processing", "output": ""}
 
+        global pending_prompt
         mode = options.get("mode", "chat")
+        if pending_prompt is not None:
+            p = pending_prompt
+            pending_prompt = None
+            resolver = p.get("resolver")
+            try:
+                cmd_result = resolver(query) if callable(resolver) else None
+            except Exception as e:
+                cmd_result = {"success": False, "message": str(e), "output": str(e)}
+            if cmd_result is not None:
+                query_history.append({"timestamp": time.time(), "query": query, "mode": mode, "output": cmd_result.get("output", ""), "error": None, "code": 0})
+                conversation_turns.append({"role": "user", "content": query})
+                conversation_turns.append({"role": "assistant", "content": str(cmd_result.get("output", "") or cmd_result.get("message", ""))})
+                _save_conversation(conversation_turns)
+                return cmd_result
         cmd_result = self._handle_memory_command(query)
         if cmd_result is not None:
             query_history.append({"timestamp": time.time(), "query": query, "mode": "memory", "output": cmd_result.get("output", ""), "error": None, "code": 0})
