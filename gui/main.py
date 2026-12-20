@@ -1187,7 +1187,16 @@ class QueryMixin:
             if not server:
                 global pending_prompt
                 def resolver(answer):
-                    return self.mcp_list_tools(answer.strip())
+                    r = self.mcp_list_tools(answer.strip())
+                    if isinstance(r, dict) and r.get("success") is False:
+                        return done(False, r.get("message") or r.get("error") or "MCP gagal")
+                    tools = []
+                    if isinstance(r, dict):
+                        for t in (r.get("tools") or (r.get("result") or {}).get("tools", []) or []):
+                            tools.append(str(t.get("name", t) if isinstance(t, dict) else t))
+                    if not tools:
+                        tools = [str(r)]
+                    return done(True, "Tools: " + ", ".join(tools[:40]))
                 pending_prompt = {"resolver": resolver}
                 return done(True, "Server MCP mana? (mis. resolve, fetch)\nOpsional: ketik nama server.")
             r = self.mcp_list_tools(server)
@@ -1231,7 +1240,13 @@ class QueryMixin:
             if not path:
                 global pending_prompt
                 def resolver(answer):
-                    return self.db_tables(answer.strip().strip('"'))
+                    r = self.db_tables(answer.strip().strip('"'))
+                    if isinstance(r, dict) and r.get("success") is False:
+                        return done(False, r.get("message") or r.get("error") or "DB gagal")
+                    tables = r.get("tables") if isinstance(r, dict) else None
+                    if tables is None:
+                        tables = r
+                    return done(True, "Tables: " + ", ".join(str(t) for t in (tables or [])))
                 pending_prompt = {"resolver": resolver}
                 return done(True, "Path database (file .db/.sqlite)?")
             r = self.db_tables(path)
@@ -1276,7 +1291,10 @@ class QueryMixin:
             if not text:
                 global pending_prompt
                 def resolver(answer):
-                    return self.reminder_add(answer.strip(), "")
+                    r = self.reminder_add(answer.strip(), "")
+                    if isinstance(r, dict) and r.get("success") is False:
+                        return done(False, r.get("message") or r.get("error") or "Gagal")
+                    return done(True, r.get("message") or "Pengingat ditambahkan.")
                 pending_prompt = {"resolver": resolver}
                 return done(True, "Teks pengingat?")
             r = self.reminder_add(text, when)
@@ -1348,7 +1366,10 @@ class QueryMixin:
             if not text:
                 global pending_prompt
                 def resolver(answer):
-                    return self.computer_type(answer)
+                    r = self.computer_type(answer)
+                    if isinstance(r, dict) and r.get("success") is False:
+                        return done(False, r.get("message") or r.get("error") or "Gagal")
+                    return done(True, r.get("message") or "Teks diketik.")
                 pending_prompt = {"resolver": resolver}
                 return done(True, "Teks yang akan diketik?")
             r = self.computer_type(text)
@@ -1496,7 +1517,7 @@ class QueryMixin:
                 out = str(r2)
             return done(True, "Normalisasi klip '" + str(target.get("name") or name) + "':\n" + str(out)[:3000])
 
-        add_regex(r"(?:normalisasi warna klip|normalisasi warna untuk klip|normalisasi klip)\s+(.+)", q, _re_resolve_normalize_one, re.IGNORECASE | re.S)
+        add_regex(r"(?:normalisasi warna klip|normalisasi warna untuk klip|normalisasi klip)\s*(.*)", q, _re_resolve_normalize_one, re.IGNORECASE | re.S)
 
         def _re_resolve_normalize_all(m):
             r = self.mcp_call_tool("resolve", "resolve_normalize_timeline_color", {"strength": 0.5})
