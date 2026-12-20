@@ -7369,22 +7369,25 @@ HTML = r"""
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Agent Kolaborasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0f19;
-    --bg-soft: #121826;
-    --panel: #161d2e;
-    --panel-2: #1b2336;
-    --border: #27324a;
-    --text: #e8edf7;
-    --muted: #9aa7c2;
-    --accent: #2dd4bf;
-    --accent-dim: rgba(45, 212, 191, 0.16);
-    --danger: #f87171;
-    --warning: #fbbf24;
-    --radius: 14px;
-    --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    --font: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --bg: #1a1f2e;
+    --bg-soft: #222838;
+    --panel: #2a3145;
+    --panel-2: #323a52;
+    --border: #3a435e;
+    --text: #f0f3fa;
+    --muted: #a8b3cc;
+    --accent: #5eead4;
+    --accent-dim: rgba(94, 234, 212, 0.18);
+    --danger: #fca5a5;
+    --warning: #fcd34d;
+    --radius: 18px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    --font: "Bebas Neue", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --mono: "SF Mono", "JetBrains Mono", "Fira Code", monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
