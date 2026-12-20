@@ -69,6 +69,10 @@ def _save_cached_embeddings(path: str, embeddings) -> None:
         pass
 
 
+# Score minimum agar skill dianggap relevan. Di bawah ini task dijawab tanpa skill.
+SKILL_MIN_SCORE = float(os.environ.get("SKILL_MIN_SCORE", "15"))
+
+
 def _token_score(task: str, skill: dict, idf: dict) -> float:
     qseq = [t.lower() for t in _TOK.findall(task or "")]
     qset = set(qseq)
@@ -256,6 +260,8 @@ def match_skills(task: str, top: int = 3) -> list[dict]:
             order = sorted(range(len(skills)), key=lambda i: -combined[i])
             out = []
             for i in order[:top]:
+                if float(sims[i]) < 0.35:
+                    continue
                 s = skills[i]
                 out.append(
                     {
@@ -280,6 +286,8 @@ def match_skills(task: str, top: int = 3) -> list[dict]:
     for s in skills:
         score = _token_score(task, s, idf)
         if score <= 0:
+            continue
+        if len(skills) >= 10 and score < SKILL_MIN_SCORE:
             continue
         scored.append(
             (

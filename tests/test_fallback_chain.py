@@ -17,6 +17,7 @@ def test_groq_used_first(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "k")
     monkeypatch.setenv("GEMINI_API_KEY", "k")
     monkeypatch.setattr(fc, "freellmpool_generate", _boom)
+    monkeypatch.setattr(fc, "perchance_generate", _boom)
 
     seen = []
 
@@ -37,6 +38,7 @@ def test_falls_through_to_gemini(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "k")
     monkeypatch.setenv("GEMINI_API_KEY", "k")
     monkeypatch.setattr(fc, "freellmpool_generate", _boom)
+    monkeypatch.setattr(fc, "perchance_generate", _boom)
 
     def call(base_url, key, model, prompt):
         if "groq" in base_url or "openrouter" in base_url:
@@ -55,6 +57,7 @@ def test_empty_reply_falls_through_to_next_source(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "k")
     monkeypatch.setenv("OPENROUTER_API_KEY", "k")
     monkeypatch.setattr(fc, "freellmpool_generate", _boom)
+    monkeypatch.setattr(fc, "perchance_generate", _boom)
 
     import ai_agent_kolaborasi.core.providers as p
 
@@ -73,6 +76,7 @@ def test_empty_reply_falls_through_to_next_source(monkeypatch):
 def test_blank_freellmpool_reply_falls_through(monkeypatch):
     """A blank freellmpool reply must not end the chain at step 1."""
     monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.setattr(fc, "perchance_generate", _boom)
 
     import ai_agent_kolaborasi.core.providers as p
 
@@ -92,6 +96,7 @@ def test_cloud_skipped_without_openai_key(monkeypatch):
     """No OPENAI_API_KEY means no request to api.openai.com at all."""
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.setattr(fc, "freellmpool_generate", _boom)
+    monkeypatch.setattr(fc, "perchance_generate", _boom)
     monkeypatch.setattr(fc, "available_sources", list)
     monkeypatch.setattr(fc, "ollama_generate", _boom)
 
@@ -141,6 +146,7 @@ def test_empty_ollama_reply_fails_last_resort(monkeypatch):
 
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.setattr(fc, "freellmpool_generate", _boom)
+    monkeypatch.setattr(fc, "perchance_generate", _boom)
     monkeypatch.setattr(fc, "available_sources", list)
 
     def post(url, body, headers=None, timeout=120):
@@ -189,6 +195,7 @@ def test_full_dispatch_order_offline(monkeypatch):
         if src.get("key_env"):
             monkeypatch.delenv(src["key_env"], raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setattr(fc, "perchance_generate", _boom)
 
     calls = []
 
@@ -235,6 +242,7 @@ def test_run_log_written_per_dispatch(monkeypatch, tmp_path):
     log = tmp_path / "run.jsonl"
     monkeypatch.setattr(fc, "RUN_LOG_FILE", log)
     monkeypatch.setattr(fc, "freellmpool_generate", _boom)
+    monkeypatch.setattr(fc, "perchance_generate", _boom)
     monkeypatch.setattr(fc, "available_sources", list)
     monkeypatch.setattr(fc, "ollama_generate", _boom)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)

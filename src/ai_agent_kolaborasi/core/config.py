@@ -33,6 +33,7 @@ MAX_CALLS_PER_MIN = int(os.environ.get("MAX_INTERNET_CALLS_PER_MIN", "30"))
 
 # Estimated cost per 1k tokens (rough averages for free tiers)
 EST_COST_PER_1K = {
+    "perchance": 0.0,
     "freellmpool": 0.0,
     "ai-horde": 0.0,
     "kilo-gateway": 0.0,
@@ -62,6 +63,7 @@ EST_COST_PER_1K = {
 
 # Default SOURCE_PRIORITY (cost_usd_per_1k, capability_1_10, speed_1_10)
 DEFAULT_SOURCE_PRIORITY = {
+    "perchance": (0.0, 9, 8),
     "freellmpool": (0.0, 9, 8),
     "groq": (0.0, 10, 10),
     "openrouter": (0.0, 10, 7),

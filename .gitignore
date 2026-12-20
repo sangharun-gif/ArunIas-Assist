@@ -4,6 +4,7 @@
 
 # Embedding cache
 .cache/
+src/ai_agent_kolaborasi/core/memory/cache/
 
 # Secrets / local environment — never commit real keys
 .env
@@ -31,3 +32,7 @@ venv/
 *.egg-info/
 dist/
 build/
+
+# Generated outputs and logs
+outputs/
+*.log

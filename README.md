@@ -116,14 +116,27 @@ CI runs both in `.github/workflows/routing-eval.yml`. A first step fails fast wh
 ## Project layout
 
 ```
-main.py                 CLI entry point
+main.py                 CLI entry point (engine)
+gui/                    Optional PyWebView desktop front-end (same engine)
 src/ai_agent_kolaborasi  Core modules: skills, adapters, cache, quorum
+tests/                  Unit tests (engine)
+gui/tests/              Unit tests (desktop front-end)
 skills/                 Skill corpus
-tests/                  Unit tests
 docs/adr/               Architecture decisions
 eval_skill_routing.py   Labeled routing eval
 eval_hit1.py            Self-similarity eval
 ```
+
+## GUI (optional)
+
+The desktop front-end lives in `gui/`. Install its extra dependencies and run it:
+
+```bash
+pip install -e ".[gui]"
+cd gui && python main.py
+```
+
+The GUI calls the same engine in `main.py`; it does not duplicate provider logic.
 
 ## macOS note
 

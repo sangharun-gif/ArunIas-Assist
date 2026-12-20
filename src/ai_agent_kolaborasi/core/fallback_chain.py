@@ -12,7 +12,7 @@ from .circuit_breaker import BreakerRegistry, default_breakers
 from .config import RUN_LOG_FILE
 from .cost_tracker import CostTracker, estimate_cost
 from .error_formatter import _fmt_err
-from .providers import freellmpool_generate, ollama_generate, openai_compatible
+from .providers import freellmpool_generate, perchance_generate, ollama_generate, openai_compatible
 from .source_ranking import SOURCE_PRIORITY, get_fallback_options
 from .sources import available_sources, keyless_names, source_key, source_model
 
@@ -113,6 +113,56 @@ class FallbackChain:
 
         note = ""
 
+        # 0. perchance (internet AI via perchance-python) — gated behind env flag,
+        #    disabled by default because perchance.org is Cloudflare-protected
+        #    and would otherwise stall the chain for up to 45 seconds.
+        if os.environ.get("PERCHANCE_ENABLED", "").lower() in ("1", "true", "yes", "on"):
+            t0 = time.monotonic()
+            try:
+                ans = self.breakers.get("perchance").call(perchance_generate, prompt)
+                steps.append(_step("perchance", t0, True))
+                self.tracker.record("perchance", estimate_cost("perchance", prompt, ans), True)
+                return _done("perchance", ans)
+            except Exception as e:
+                steps.append(_step("perchance", t0, False, str(e)))
+                note = f"[fallback] perchance gagal ({_fmt_err(e)})"
+        else:
+            steps.append(_step("perchance", time.monotonic(), False, "perchance dinonaktifkan (PERCHANCE_ENABLED tidak diset)"))
+            note = "[fallback] perchance dinonaktifkan (PERCHANCE_ENABLED tidak diset)"
+
+        # 0.5. Preferred OpenAI-compatible proxy (opt-in via sources.json
+        #     "preferred": true or env PREFERRED_SOURCE=<name>). Tried before
+        #     freellmpool so a local proxy can take priority without code edits.
+        _pref_name = os.environ.get("PREFERRED_SOURCE", "").strip()
+        _proxy_src = None
+        try:
+            for s in available_sources():
+                if _pref_name and s.get("name") == _pref_name:
+                    _proxy_src = s
+                    break
+                if not _pref_name and s.get("preferred"):
+                    _proxy_src = s
+                    break
+        except Exception:
+            _proxy_src = None
+        if _proxy_src is not None:
+            _pname = _proxy_src["name"]
+            t0 = time.monotonic()
+            try:
+
+                def _call_proxy(s=_proxy_src):
+                    return openai_compatible(
+                        s["base_url"], source_key(s), source_model(s), prompt
+                    )
+
+                ans = self.breakers.get(_pname).call(_call_proxy)
+                steps.append(_step(_pname, t0, True))
+                self.tracker.record(_pname, estimate_cost(_pname, prompt, ans), True)
+                return _done(_pname, ans)
+            except Exception as e:
+                steps.append(_step(_pname, t0, False, str(e)))
+                note += f"\n[fallback] {_pname} gagal ({_fmt_err(e)})"
+
         # 1. freellmpool (gratis, 40+ model)
         t0 = time.monotonic()
         try:
@@ -122,7 +172,7 @@ class FallbackChain:
             return _done("freellmpool", ans)
         except Exception as e:
             steps.append(_step("freellmpool", t0, False, str(e)))
-            note = f"[fallback] freellmpool gagal ({_fmt_err(e)})"
+            note += f"\n[fallback] freellmpool gagal ({_fmt_err(e)})"
 
         # 2. Free keyed providers — membership & order from fallback.yaml
         for src in _ordered_free_sources():
@@ -224,6 +274,20 @@ class FallbackChain:
             return DispatchResult(
                 answer=answer, source=source, fallback=fallback, note=note, options=options
             )
+
+        if chosen_source == "perchance":
+            if os.environ.get("PERCHANCE_ENABLED", "").lower() not in ("1", "true", "yes", "on"):
+                steps.append(_step("perchance", time.monotonic(), False, "perchance dinonaktifkan (PERCHANCE_ENABLED tidak diset)"))
+                return _done("gagal", "[chosen] perchance dinonaktifkan (PERCHANCE_ENABLED tidak diset)")
+            t0 = time.monotonic()
+            try:
+                ans = perchance_generate(prompt)
+                steps.append(_step("perchance", t0, True))
+                self.tracker.record("perchance", estimate_cost("perchance", prompt, ans), True)
+                return _done("perchance", ans)
+            except Exception as e:
+                steps.append(_step("perchance", t0, False, str(e)))
+                return _done("gagal", f"[chosen] perchance gagal: {_fmt_err(e)}")
 
         if chosen_source == "freellmpool":
             t0 = time.monotonic()

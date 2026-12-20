@@ -1,6 +1,7 @@
 """Provider implementations: Ollama (local), freellmpool, OpenAI-compatible."""
 
 import json
+import os
 import urllib.request
 
 from .config import FREELLMPOOL_URL
@@ -48,7 +49,29 @@ def ollama_generate(
     return answer
 
 
-def freellmpool_generate(prompt: str, model: str = "auto", timeout: int = 120) -> str:
+def perchance_generate(prompt: str, timeout: int = 45) -> str:
+    """Generate text via perchance-python (browser-based, Cloudflare-protected)."""
+    import asyncio
+    import os
+
+    os.environ.setdefault("PERCHANCE_HEADLESS", "1")
+
+    from perchance import TextGenerator
+
+    async def _run() -> str:
+        async with TextGenerator() as gen:
+            return await gen.text(prompt, timeout=timeout)
+
+    answer = asyncio.run(_run())
+    answer = (answer or "").strip()
+    if not answer:
+        raise RuntimeError("empty response")
+    return answer
+
+
+def freellmpool_generate(prompt: str, model: str | None = None, timeout: int = 120) -> str:
+    if not model:
+        model = os.environ.get("FREELLMPOOL_MODEL", "agent")
     d = _post_json(
         f"{FREELLMPOOL_URL}/v1/chat/completions",
         {

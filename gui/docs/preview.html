@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Kolaborasi</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --bg-soft: #121826;
+    --panel: #161d2e;
+    --panel-2: #1b2336;
+    --border: #27324a;
+    --text: #e8edf7;
+    --muted: #9aa7c2;
+    --accent: #2dd4bf;
+    --accent-dim: rgba(45, 212, 191, 0.16);
+    --danger: #f87171;
+    --warning: #fbbf24;
+    --radius: 14px;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    --font: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", "Fira Code", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font);
+    background: radial-gradient(1200px 600px at 20% -10%, rgba(45,212,191,0.12), transparent 60%),
+                radial-gradient(900px 500px at 100% 0%, rgba(99,102,241,0.10), transparent 60%),
+                var(--bg);
+    color: var(--text);
+    overflow: hidden;
+  }
+  .app {
+    display: grid;
+    grid-template-rows: 64px 1fr;
+    height: 100vh;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 15, 25, 0.7);
+    backdrop-filter: blur(14px);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #6366f1);
+    display: grid; place-items: center;
+    font-weight: 700; color: #061018;
+    box-shadow: 0 8px 20px rgba(45,212,191,0.35);
+  }
+  .brand-text h1 { font-size: 18px; letter-spacing: 0.2px; }
+  .brand-text span { font-size: 12px; color: var(--muted); }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+  .dot.on { background: var(--accent); box-shadow: 0 0 10px rgba(45,212,191,0.6); }
+  .main {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 0;
+  }
+  .sidebar {
+    background: var(--bg-soft);
+    border-right: 1px solid var(--border);
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .nav button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .nav button:hover { color: var(--text); background: var(--panel); }
+  .nav button.active {
+    color: var(--text);
+    background: var(--accent-dim);
+    border-color: rgba(45,212,191,0.35);
+  }
+  .nav .icon { width: 16px; text-align: center; }
+  .section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin: 6px 4px 2px;
+  }
+  .quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .btn {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #061018; border-color: transparent; font-weight: 600; }
+  .btn.danger { background: var(--danger); color: #1a0b0b; border-color: transparent; }
+  .content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 16px 20px 0;
+  }
+  .tab {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .tab.active { color: var(--text); background: var(--panel); border-color: var(--accent); }
+  .panel {
+    flex: 1;
+    min-height: 0;
+    padding: 16px 20px;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .panel.active { display: flex; }
+  .terminal {
+    flex: 1;
+    min-height: 0;
+    background: #0a0e18;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .terminal-line { margin: 2px 0; }
+  .terminal-line.cmd { color: var(--accent); }
+  .terminal-line.error { color: var(--danger); }
+  .terminal-line.success { color: var(--accent); }
+  .terminal-line.log { color: var(--muted); }
+  .prompt {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    padding: 12px 20px 18px;
+    border-top: 1px solid var(--border);
+    background: rgba(11, 15, 25, 0.6);
+  }
+  .prompt textarea {
+    flex: 1;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    resize: none;
+    min-height: 46px;
+    max-height: 140px;
+  }
+  .prompt textarea:focus { outline: none; border-color: var(--accent); }
+  .send-btn {
+    padding: 0 18px;
+    height: 46px;
+    border-radius: 12px;
+    border: none;
+    background: var(--accent);
+    color: #061018;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .card h3 { font-size: 13px; margin-bottom: 6px; }
+  .card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+  }
+  .list-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .empty { color: var(--muted); font-size: 13px; text-align: center; padding: 30px; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .select {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .history-item { cursor: pointer; }
+  .history-item:hover { border-color: var(--accent); }
+  .history-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .history-output { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; max-height: 80px; overflow: hidden; }
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-mark">AI</div>
+      <div class="brand-text">
+        <h1>AI Agent Kolaborasi</h1>
+        <span>AI Agent Kolaborasi</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-pill"><span class="dot" id="dot-proxy"></span>Proxy <span id="proxy-models">0</span></div>
+      <div class="status-pill"><span class="dot" id="dot-ollama"></span>Ollama</div>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="sidebar">
+      <div class="section-title">Navigate</div>
+      <nav class="nav">
+        <button class="active" data-tab="chat"><span class="icon">💬</span>Chat</button>
+        <button data-tab="skills"><span class="icon">🧠</span>Skills</button>
+        <button data-tab="models"><span class="icon">⚙️</span>Models</button>
+        <button data-tab="history"><span class="icon">📜</span>History</button>
+      </nav>
+
+      <div class="section-title">Mode</div>
+      <select class="select" id="query-mode">
+        <option value="chat">Chat</option>
+        <option value="quorum">Quorum Multi-Model</option>
+        <option value="scan">Scan Models</option>
+        <option value="bench">Benchmark</option>
+        <option value="skills">List Skills</option>
+      </select>
+      <div id="quorum-options" style="display:none;">
+        <input class="select" id="quorum-candidates" placeholder="fast,quality,fair" value="fast,quality,fair" style="width:100%;">
+      </div>
+
+      <div class="quick-actions">
+        <button class="btn primary" id="btn-start-proxy">Start Proxy</button>
+        <button class="btn" id="btn-stop-proxy">Stop Proxy</button>
+        <button class="btn" id="btn-scan-models">Scan Models</button>
+        <button class="btn" id="btn-list-skills">List Skills</button>
+        <button class="btn" id="btn-open-outputs">Open Outputs</button>
+                 <button class="btn" id="btn-save-session">Save Session</button>
+         <button class="btn" id="btn-new-session">New Session</button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="panel active" id="panel-chat">
+        <div class="terminal" id="terminal"></div>
+      </div>
+
+      <div class="panel" id="panel-skills">
+        <div class="card">
+          <h3>Skills</h3>
+          <p>Loaded from the skill folder. Use List Skills to refresh.</p>
+        </div>
+        <div class="list" id="skills-list"></div>
+      </div>
+
+      <div class="panel" id="panel-models">
+        <div class="card">
+          <h3>Models</h3>
+          <p>Scan local and proxy models.</p>
+        </div>
+        <div class="list" id="models-list"></div>
+      </div>
+
+      <div class="panel" id="panel-history">
+        <div class="list" id="history-list"></div>
+      </div>
+
+      <div class="prompt">
+        <textarea id="prompt-input" placeholder="Type a question or command... (Enter to send, Shift+Enter for new line)"></textarea>
+        <button class="send-btn" id="send-btn">Send</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  let currentMode = 'chat';
+  let isProcessing = false;
+  const terminal = document.getElementById('terminal');
+  const promptInput = document.getElementById('prompt-input');
+  const sendBtn = document.getElementById('send-btn');
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
+    document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
+  }
+
+  document.querySelectorAll('.tab, .nav button').forEach(el => {
+    el.addEventListener('click', () => switchTab(el.dataset.tab));
+  });
+
+  document.getElementById('query-mode').addEventListener('change', (e) => {
+    currentMode = e.target.value;
+    document.getElementById('quorum-options').style.display = currentMode === 'quorum' ? 'block' : 'none';
+  });
+
+  function appendTerminal(text, type = 'output') {
+    if (!text) return;
+    text.split('\n').forEach(line => {
+      if (!line.trim()) return;
+      const div = document.createElement('div');
+      div.className = `terminal-line ${type}`;
+      div.textContent = line;
+      terminal.appendChild(div);
+    });
+    terminal.scrollTop = terminal.scrollHeight;
+  }
+
+  async function checkStatus() {
+    try {
+      const result = await window.pywebview.api.get_service_status();
+      document.getElementById('dot-proxy').classList.toggle('on', result.proxy);
+      document.getElementById('dot-ollama').classList.toggle('on', result.ollama);
+      document.getElementById('proxy-models').textContent = result.proxy_models || 0;
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  async function startProxy() {
+    appendTerminal('Starting proxy...', 'log');
+    const result = await window.pywebview.api.start_proxy();
+    appendTerminal(result.message, result.success ? 'success' : 'error');
+    checkStatus();
+  }
+
+  async function stopProxy() {
+    appendTerminal('Stopping proxy...', 'log');
+    const result = await window.pywebview.api.stop_proxy();
+    appendTerminal(result.message, result.success ? 'success' : 'error');
+    checkStatus();
+  }
+
+  async function scanModels() {
+    appendTerminal('Scanning models...', 'log');
+    const result = await window.pywebview.api.scan_models();
+    appendTerminal(result.output || result.message, result.success ? 'output' : 'error');
+    const list = document.getElementById('models-list');
+    list.innerHTML = '';
+    (result.output || '').split('\n').filter(Boolean).forEach(line => {
+      const item = document.createElement('div');
+      item.className = 'list-item';
+      item.textContent = line;
+      list.appendChild(item);
+    });
+    if (!result.success && !result.output) {
+      list.innerHTML = '<div class="empty">No models found.</div>';
+    }
+  }
+
+  async function listSkills() {
+    appendTerminal('Loading skills...', 'log');
+    const result = await window.pywebview.api.get_skills();
+    appendTerminal(result.success ? 'Skills loaded.' : result.message, result.success ? 'success' : 'error');
+    const list = document.getElementById('skills-list');
+    list.innerHTML = '';
+    (result.output || '').split('\n').filter(Boolean).forEach(line => {
+      const item = document.createElement('div');
+      item.className = 'list-item';
+      item.textContent = line;
+      list.appendChild(item);
+    });
+    if (!result.output) list.innerHTML = '<div class="empty">No skills found.</div>';
+  }
+
+  async function loadHistory() {
+    const history = await window.pywebview.api.get_history();
+    const list = document.getElementById('history-list');
+    list.innerHTML = '';
+    if (!history || history.length === 0) {
+      list.innerHTML = '<div class="empty">No history yet.</div>';
+      return;
+    }
+    history.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'list-item history-item';
+      const time = new Date(item.timestamp * 1000).toLocaleString();
+      div.innerHTML = `<div><strong>${item.query}</strong></div>
+        <div class="history-meta">${time} • ${item.mode} • ${item.code === 0 ? 'OK' : 'Error'}</div>
+        <div class="history-output">${(item.output || '').slice(0, 200)}</div>`;
+      div.addEventListener('click', () => {
+        appendTerminal(`$ ${item.query}`, 'cmd');
+        if (item.output) appendTerminal(item.output, item.code === 0 ? 'output' : 'error');
+        if (item.error) appendTerminal(item.error, 'error');
+        switchTab('chat');
+      });
+      list.appendChild(div);
+    });
+  }
+
+  async function openOutputs() {
+    const result = await window.pywebview.api.open_output_folder();
+    appendTerminal(result.success ? 'Output folder opened.' : result.message, result.success ? 'success' : 'error');
+  }
+
+  async function saveSession() {
+    const content = terminal.innerText;
+    const result = await window.pywebview.api.save_session(content);
+    appendTerminal(result.success ? `Saved: ${result.path}` : result.message, result.success ? 'success' : 'error');
+  }
+
+  async function newSession() {
+    if (isProcessing) {
+      cancelledByUser = true;
+      try { await window.pywebview.api.cancel_query(); } catch (e) {}
+    }
+    terminal.innerHTML = '';
+    promptInput.value = '';
+    promptInput.style.height = 'auto';
+    isProcessing = false;
+    sendBtn.disabled = false;
+    promptInput.disabled = false;
+    cancelBtn.style.display = 'none';
+    appendTerminal('New session started.', 'log');
+  }
+
+  async function sendQuery() {
+    if (isProcessing) return;
+    const query = promptInput.value.trim();
+    if (!query) return;
+    isProcessing = true;
+    sendBtn.disabled = true;
+    promptInput.disabled = true;
+    appendTerminal(`$ ${query}`, 'cmd');
+    promptInput.value = '';
+    promptInput.style.height = 'auto';
+
+    const options = { mode: currentMode };
+    if (currentMode === 'quorum') {
+      const candidates = document.getElementById('quorum-candidates').value.split(',').map(s => s.trim()).filter(Boolean);
+      options.candidates = candidates.join(',');
+    }
+
+    try {
+      const result = await window.pywebview.api.run_query(query, options);
+      if (result.output) appendTerminal(result.output, result.success ? 'output' : 'error');
+      if (result.error) appendTerminal(result.error, 'error');
+      if (!result.output && !result.error) appendTerminal(result.message || 'Done.', result.success ? 'success' : 'error');
+    } catch (e) {
+      appendTerminal('Error: ' + e.message, 'error');
+    } finally {
+      isProcessing = false;
+      sendBtn.disabled = false;
+      promptInput.disabled = false;
+      promptInput.focus();
+      loadHistory();
+    }
+  }
+
+  promptInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendQuery();
+    }
+  });
+  promptInput.addEventListener('input', () => {
+    promptInput.style.height = 'auto';
+    promptInput.style.height = Math.min(promptInput.scrollHeight, 140) + 'px';
+  });
+  sendBtn.addEventListener('click', sendQuery);
+
+  document.getElementById('btn-start-proxy').addEventListener('click', startProxy);
+  document.getElementById('btn-stop-proxy').addEventListener('click', stopProxy);
+  document.getElementById('btn-scan-models').addEventListener('click', scanModels);
+  document.getElementById('btn-list-skills').addEventListener('click', listSkills);
+  document.getElementById('btn-open-outputs').addEventListener('click', openOutputs);
+  document.getElementById('btn-save-session').addEventListener('click', saveSession);
+  document.getElementById('btn-new-session').addEventListener('click', newSession);
+
+  let initialized = false;
+  function initApp() {
+    if (initialized) return;
+    initialized = true;
+    appendTerminal('AI Agent Kolaborasi ready.', 'success');
+    appendTerminal('Type a question and press Enter.', 'log');
+    checkStatus();
+    setInterval(checkStatus, 10000);
+    loadHistory();
+  }
+  window.addEventListener('pywebviewready', initApp);
+  setTimeout(initApp, 800);
+</script>
+</body>
+</html>

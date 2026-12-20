@@ -42,6 +42,7 @@ from .fallback_chain import FallbackChain, dispatch_with_fallback, DispatchResul
 # Providers (core functions)
 from .providers import (
     freellmpool_generate,
+    perchance_generate,
     freellmpool_models,
     ollama_generate,
     openai_compatible,
@@ -95,6 +96,7 @@ __all__ = [
     "DispatchResult",
     # Providers
     "freellmpool_generate",
+    "perchance_generate",
     "freellmpool_models",
     "ollama_generate",
     "openai_compatible",
