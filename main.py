@@ -806,6 +806,8 @@ def run(task: str) -> int:
         "Pahami pertanyaan atau permintaan pengguna dengan benar, lalu jawab yang ditanyakan. "
         "Jawab dalam bahasa yang sama dengan pengguna, berupa narasi utuh dalam paragraf. "
         "Jangan memakai daftar poin, daftar bernomor, atau judul kecuali pengguna memintanya.\n\n"
+        "Berpikir langkah demi langkah sebelum menjawab. Jika tidak yakin, gunakan tool untuk verifikasi (baca file, cari kode, web search) alih-alih menebak. "
+        "Jangan mengarang fakta, path, atau hasil tool yang tidak benar-benar diperoleh. Jika data tidak tersedia, katakan dengan jujur.\n\n"
         "Anda adalah AI Agent Kolaborasi standalone. Anda BISA mengakses laptop pengguna melalui alat: "
         "run_command(command), list_files(path), read_file(path), read_files(paths), write_file(path,content), append_file(path,content), "
         "delete_file(path), move_file(src,dst), search_text(pattern,path), code_search(pattern,path), glob(pattern,path), git_status(path), "
@@ -842,7 +844,7 @@ def run(task: str) -> int:
     current_prompt = prompt
     final_answer = None
     final_source = None
-    for _ in range(5):
+    for _ in range(8):
         print("[adapter] menjalankan fallback chain ...")
         try:
             answer, source = adapters.dispatch_with_fallback(
@@ -869,7 +871,7 @@ def run(task: str) -> int:
         current_prompt = (
             current_prompt
             + "\n\nTool result for " + name + ": "
-            + json.dumps(result, ensure_ascii=False)[:4000]
+            + json.dumps(result, ensure_ascii=False)[:8000]
         )
     else:
         final_answer = answer
