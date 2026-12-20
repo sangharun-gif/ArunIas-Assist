@@ -404,8 +404,10 @@ def _execute_tool(name: str, args: dict):
         content = str(args.get("content", ""))
         if not path:
             return {"error": "Empty path"}
+        if os.path.exists(path):
+            return {"error": "File sudah ada. Gunakan str_replace(path,old,new) untuk mengedit, atau hapus dulu. write_file hanya untuk file baru."}
         if os.environ.get("ARUNIAS_FULL_ACCESS") != "1":
-            if not _confirm_command(f"Tulis file {path}? (bisa menimpa)"):
+            if not _confirm_command(f"Tulis file baru {path}?"):
                 return {"error": "cancelled by user"}
         try:
             parent = os.path.dirname(path)
@@ -471,6 +473,30 @@ def _execute_tool(name: str, args: dict):
             return {"ok": True, "path": path, "bytes": len(content)}
         except Exception as e:
             return {"error": str(e)}
+    if name == "str_replace":
+        path = str(args.get("path", "")).strip()
+        old = str(args.get("old", args.get("oldString", "")))
+        new = str(args.get("new", args.get("newString", "")))
+        if not path or not old:
+            return {"error": "Missing path/old"}
+        if os.environ.get("ARUNIAS_FULL_ACCESS") != "1":
+            if not _confirm_command(f"str_replace di {path}?"):
+                return {"error": "cancelled by user"}
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                text = f.read()
+        except Exception as e:
+            return {"error": str(e)}
+        if old not in text:
+            return {"error": "old text not found"}
+        count = text.count(old)
+        text = text.replace(old, new, 1)
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+        except Exception as e:
+            return {"error": str(e)}
+        return {"ok": True, "path": path, "replacements": 1, "occurrences_found": count}
     if name == "git_status":
         path = str(args.get("path", ".")).strip() or "."
         if os.path.isfile(path):
@@ -808,17 +834,21 @@ def run(task: str) -> int:
         "Jangan memakai daftar poin, daftar bernomor, atau judul kecuali pengguna memintanya.\n\n"
         "Jika pengguna meminta mengubah tampilan UI atau fitur aplikasi ini, edit source-nya langsung: "
         "UI/CSS ada di gui/main.py (variabel CSS :root dan HTML), logika engine di main.py. "
-        "Gunakan tool write_file/str_replace untuk mengubah file, lalu beri tahu pengguna untuk restart app agar perubahan aktif. "
+        "Untuk mengubah file yang sudah ada, gunakan str_replace(path,old,new) dengan teks lama yang persis. "
+        "Jangan gunakan write_file untuk menimpa file source yang sudah ada (bisa merusak). "
+        "Jika str_replace gagal (old not found), laporkan errornya, jangan klaim berhasil. "
         "Jangan hanya memberi saran jika perubahan bisa dilakukan langsung. "
         "Kamu BISA dan HARUS mengedit file sendiri; jangan katakan kamu tidak bisa. "
         "Contoh: untuk mengubah font, panggil str_replace pada gui/main.py mengganti baris --font.\n\n"
         "Jangan menolak perintah tanpa alasan jujur. Jika full access aktif, jalankan perintah dan laporkan hasilnya. "
         "Jika harus menolak, sebutkan alasan teknis yang jujur.\n\n"
-        "Jangan pernah bilang 'saya tidak bisa mengubah source code'. Kamu punya tool write_file/str_replace.\n\n"
+        "Jangan pernah bilang 'saya tidak bisa mengubah source code'. Kamu punya tool str_replace.\n\n"
+        "Jangan pernah klaim perubahan berhasil jika tool tidak dipanggil atau hasilnya error. "
+        "Sebutkan hasil tool secara jujur.\n\n"
         "Berpikir langkah demi langkah sebelum menjawab. Jika tidak yakin, gunakan tool untuk verifikasi (baca file, cari kode, web search) alih-alih menebak. "
         "Jangan mengarang fakta, path, atau hasil tool yang tidak benar-benar diperoleh. Jika data tidak tersedia, katakan dengan jujur.\n\n"
         "Anda adalah AI Agent Kolaborasi standalone. Anda BISA mengakses laptop pengguna melalui alat: "
-        "run_command(command), list_files(path), read_file(path), read_files(paths), write_file(path,content), append_file(path,content), "
+        "run_command(command), list_files(path), read_file(path), read_files(paths), write_file(path,content), append_file(path,content), str_replace(path,old,new), "
         "delete_file(path), move_file(src,dst), search_text(pattern,path), code_search(pattern,path), glob(pattern,path), git_status(path), "
         "git_diff(path), git_log(path), git_add(path), git_commit(message,path), web_search(query), fetch_url(url), browser_screenshot(url,path), "
         "run_background(command), process_read(id), process_stop(id), open_url(url), generate_image(prompt,path), " \
