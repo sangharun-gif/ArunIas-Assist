@@ -580,6 +580,7 @@ class QueryMixin:
         "normalisasi warna klip <nama> - normalisasi satu klip\n"
         "normalisasi warna semua klip - normalisasi seluruh timeline\n"
         "ringkas percakapan / compress conversation - summarize and shrink context\n"
+        "ganti font <nama> - ubah font UI (mis. Helvetica) lalu restart app\n"
         "lihat konteks / preview context - show the conversation context that will be sent\n"
         "mcp status [nama] - status server MCP\n"
         "mcp tools <server> - daftar tools MCP\n"
@@ -1400,6 +1401,35 @@ class QueryMixin:
 
         add_regex(r"(?:perchance screenshot|screenshot perchance)\s*(.*)", q, _re_perchance_screenshot, re.IGNORECASE)
 
+        def _re_change_font(m):
+            font = (m.group(1) or "").strip().strip('"').strip("'")
+            if not font:
+                global pending_prompt
+                def resolver(answer):
+                    return _apply_font_change(answer.strip().strip('"').strip("'"))
+                pending_prompt = {"resolver": resolver}
+                return done(True, "Nama font yang diinginkan? (mis. Helvetica, Arial, Roboto)")
+            return _apply_font_change(font)
+
+        def _apply_font_change(font):
+            path = STANDALONE_DIR / "gui" / "main.py"
+            try:
+                text = path.read_text(encoding="utf-8")
+            except Exception as e:
+                return done(False, "Gagal baca file: " + str(e))
+            import re as _re
+            new_line = '    --font: "' + font + '", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;'
+            new_text, n = _re.subn(r'    --font: .*?;', new_line, text, count=1)
+            if n == 0:
+                return done(False, "Baris --font tidak ditemukan.")
+            try:
+                path.write_text(new_text, encoding="utf-8")
+            except Exception as e:
+                return done(False, "Gagal tulis file: " + str(e))
+            return done(True, "Font diubah ke " + font + ". Restart app agar perubahan aktif.")
+
+        add_regex(r"(?:ganti font|ubah font|ganti font chat|font chat)\s*(.*)", q, _re_change_font, re.IGNORECASE | re.S)
+
         # ---- Resolve (natural language) ----
         def _resolve_list_timelines():
             r = self.mcp_call_tool("resolve", "resolve_list_timelines", {})
@@ -1769,7 +1799,7 @@ class QueryMixin:
                 prefix += skill_text + "\n\n"
         mem_on = bool(cfg.get("memory_enabled"))
         prefix += "You are AI Agent Kolaborasi. This app has Skills and Memory. Memory is " + ("enabled" if mem_on else "disabled") + ". Never say you lack them.\n\n"
-        prefix += "When the user asks to change this app's UI or features, edit its source directly (gui/main.py for UI/CSS, main.py for engine) using write_file/str_replace, then tell the user to restart the app. Do not only suggest.\n\n"
+        prefix += "When the user asks to change this app's UI or features, edit its source directly (gui/main.py for UI/CSS, main.py for engine) using write_file/str_replace, then tell the user to restart the app. Do not only suggest. You CAN and MUST edit files yourself; never say you cannot.\n\n"
         fa = bool(cfg.get("full_access"))
         if fa:
             prefix += "Full access is ON. Do not refuse commands. Execute them and report results honestly. If you cannot execute, state the honest technical reason.\n\n"
