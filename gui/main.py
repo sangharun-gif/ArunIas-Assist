@@ -575,6 +575,10 @@ class QueryMixin:
         "daftar artifact / list artifacts - list saved artifacts\n"
         "cek resolve / check resolve - cek koneksi MCP DaVinci Resolve\n"
         "cek project / check project - cek proyek yang terbuka di DaVinci Resolve\n"
+        "cek timeline resolve - daftar timeline di Resolve\n"
+        "cek klip / daftar klip - daftar klip di timeline aktif\n"
+        "normalisasi warna klip <nama> - normalisasi satu klip\n"
+        "normalisasi warna semua klip - normalisasi seluruh timeline\n"
         "ringkas percakapan / compress conversation - summarize and shrink context\n"
         "lihat konteks / preview context - show the conversation context that will be sent\n"
         "mcp status [nama] - status server MCP\n"
@@ -1374,6 +1378,143 @@ class QueryMixin:
             return done(True, r.get("path") or r.get("message") or "Screenshot diambil.")
 
         add_regex(r"(?:perchance screenshot|screenshot perchance)\s*(.*)", q, _re_perchance_screenshot, re.IGNORECASE)
+
+        # ---- Resolve (natural language) ----
+        def _resolve_list_timelines():
+            r = self.mcp_call_tool("resolve", "resolve_list_timelines", {})
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "Resolve gagal")
+            data = r.get("result") if isinstance(r, dict) else r
+            # extract text/json
+            text = None
+            if isinstance(data, dict):
+                items = data.get("timelines") or data.get("data") or data
+                text = json.dumps(items, ensure_ascii=False)
+            elif isinstance(data, list):
+                text = json.dumps(data, ensure_ascii=False)
+            else:
+                # try content
+                content = (r.get("result") or {}).get("content") if isinstance(r, dict) else None
+                if content:
+                    for c in content:
+                        if isinstance(c, dict) and c.get("type") == "text":
+                            text = c.get("text")
+            if not text:
+                text = str(r)
+            return done(True, "Timelines:\n" + text[:3000])
+
+        def _re_resolve_timelines(m):
+            return _resolve_list_timelines()
+
+        add_regex(r"(?:cek timeline resolve|timeline resolve|daftar timeline resolve|list timeline resolve|timeline resolve saya)\b", q, _re_resolve_timelines, re.IGNORECASE)
+
+        def _resolve_list_items():
+            r = self.mcp_call_tool("resolve", "resolve_list_timeline_items", {"track_type": "all"})
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "Resolve gagal")
+            data = r.get("result") if isinstance(r, dict) else r
+            items = None
+            if isinstance(data, dict):
+                items = data.get("items") or data.get("data") or data
+            elif isinstance(data, list):
+                items = data
+            text = None
+            content = (r.get("result") or {}).get("content") if isinstance(r, dict) else None
+            if content and items is None:
+                for c in content:
+                    if isinstance(c, dict) and c.get("type") == "text":
+                        try:
+                            items = json.loads(c.get("text", "{}"))
+                        except Exception:
+                            text = c.get("text")
+            if items is not None and text is None:
+                text = json.dumps(items, ensure_ascii=False)
+            if not text:
+                text = str(r)
+            return done(True, "Items timeline:\n" + text[:4000])
+
+        def _re_resolve_items(m):
+            return _resolve_list_items()
+
+        add_regex(r"(?:cek klip timeline|daftar klip|list klip|items timeline|klip di timeline)\b", q, _re_resolve_items, re.IGNORECASE)
+
+        def _re_resolve_normalize_one(m):
+            name = (m.group(1) or "").strip().strip('"')
+            if not name:
+                global pending_prompt
+                def resolver(answer):
+                    return _resolve_normalize_by_name(answer.strip())
+                pending_prompt = {"resolver": resolver}
+                return done(True, "Nama klip yang akan dinormalisasi?")
+            return _resolve_normalize_by_name(name)
+
+        def _resolve_normalize_by_name(name):
+            # find item id by name
+            r = self.mcp_call_tool("resolve", "resolve_list_timeline_items", {"track_type": "all"})
+            items = None
+            data = r.get("result") if isinstance(r, dict) else r
+            if isinstance(data, dict):
+                items = data.get("items") or data.get("data")
+            elif isinstance(data, list):
+                items = data
+            content = (r.get("result") or {}).get("content") if isinstance(r, dict) else None
+            if items is None and content:
+                for c in content:
+                    if isinstance(c, dict) and c.get("type") == "text":
+                        try:
+                            items = json.loads(c.get("text", "{}"))
+                        except Exception:
+                            items = None
+            if isinstance(items, dict):
+                items = items.get("items") or items.get("data") or []
+            items = items or []
+            target = None
+            for it in items:
+                if not isinstance(it, dict):
+                    continue
+                nm = str(it.get("name") or it.get("clip_name") or it.get("label") or "")
+                if name.lower() in nm.lower():
+                    target = it
+                    break
+            if target is None:
+                names = [str(it.get("name") or it.get("clip_name") or it.get("label") or "?") for it in items if isinstance(it, dict)]
+                return done(False, "Klip '" + name + "' tidak ditemukan. Klip tersedia: " + ", ".join(names[:20]))
+            item_id = str(target.get("id") or target.get("item_id") or target.get("UniqueId") or "")
+            if not item_id:
+                return done(False, "ID klip tidak ditemukan.")
+            r2 = self.mcp_call_tool("resolve", "resolve_normalize_timeline_color", {"target_item_ids": [item_id], "strength": 0.5})
+            if isinstance(r2, dict) and r2.get("success") is False:
+                return done(False, r2.get("message") or r2.get("error") or "Gagal normalisasi")
+            out = r2.get("output") if isinstance(r2, dict) else None
+            if out is None:
+                content = (r2.get("result") or {}).get("content") if isinstance(r2, dict) else None
+                if content:
+                    for c in content:
+                        if isinstance(c, dict) and c.get("type") == "text":
+                            out = c.get("text")
+            if not out:
+                out = str(r2)
+            return done(True, "Normalisasi klip '" + str(target.get("name") or name) + "':\n" + str(out)[:3000])
+
+        add_regex(r"(?:normalisasi warna klip|normalisasi warna untuk klip|normalisasi klip)\s+(.+)", q, _re_resolve_normalize_one, re.IGNORECASE | re.S)
+
+        def _re_resolve_normalize_all(m):
+            r = self.mcp_call_tool("resolve", "resolve_normalize_timeline_color", {"strength": 0.5})
+            if isinstance(r, dict) and r.get("success") is False:
+                return done(False, r.get("message") or r.get("error") or "Gagal normalisasi")
+            out = r.get("output") if isinstance(r, dict) else None
+            if out is None:
+                content = (r.get("result") or {}).get("content") if isinstance(r, dict) else None
+                if content:
+                    for c in content:
+                        if isinstance(c, dict) and c.get("type") == "text":
+                            out = c.get("text")
+            if not out:
+                out = str(r)
+            return done(True, "Normalisasi seluruh klip:\n" + str(out)[:4000])
+
+        add_regex(r"(?:normalisasi warna semua klip|normalisasi warna seluruh klip|normalisasi warna seluruh timeline|normalisasi semua klip)\b", q, _re_resolve_normalize_all, re.IGNORECASE)
+
 
 
         def _re_get_project(m):
