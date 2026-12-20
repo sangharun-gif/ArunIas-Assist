@@ -1769,6 +1769,7 @@ class QueryMixin:
                 prefix += skill_text + "\n\n"
         mem_on = bool(cfg.get("memory_enabled"))
         prefix += "You are AI Agent Kolaborasi. This app has Skills and Memory. Memory is " + ("enabled" if mem_on else "disabled") + ". Never say you lack them.\n\n"
+        prefix += "When the user asks to change this app's UI or features, edit its source directly (gui/main.py for UI/CSS, main.py for engine) using write_file/str_replace, then tell the user to restart the app. Do not only suggest.\n\n"
         prefix += "Answer in the same language as the user. Write the answer as a natural narrative in full paragraphs with complete sentences. Do not use bullet lists, numbered lists, or headings unless the user asks for them.\n\n"
         if mem_on:
             mem_text = self.get_memory_text()
